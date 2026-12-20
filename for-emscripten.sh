@@ -19,9 +19,8 @@ make
 # ---- 2) ucd-tools 用 emscripten 重編 ----
 cd src/ucd-tools
 ./autogen.sh
-make clean
 emconfigure ./configure --disable-shared
-emmake make clean
+emmake make clean || true
 emmake make
 
 cd ../..
