@@ -5,3 +5,7 @@ language ipa
 phonemes ipa
 dictionary ipa
 
+// 語流音量：等長（不改變語速），用 stressAmp 拉開重音/輕聲的音量差
+// 0..7 級：0 無重音（輕聲/未標）、2 次重音（內容音節）、6 主重音（短語末）、7 句末 tonic
+stressLength 195 195 195 195 0 0 195 195
+stressAmp 12 12 19 19 19 25 26 24
