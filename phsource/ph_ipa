@@ -4209,11 +4209,12 @@ phoneme j"
   lengthmod 0.8  // 基线短促（*0.8，原 70 → ~56ms），介音快速滑过
   //length 70
 
-  Vowelout f1=280 f2=2300 -150 120 f3=2800 90 rms=20 len=8
-  Vowelin  f1=220 f2=2600 -80  180 f3=3400 70 rms=28 len=12
+  // ɨ 介音：過渡加長、提高過渡段音量（原本 rms=20/28 len=8/12 會令介音很輕、與韻核之間出現音量凹陷/突變）
+  Vowelout f1=280 f2=2300 -150 120 f3=2800 90 rms=90 len=50
+  Vowelin  f1=220 f2=2600 -80  180 f3=3400 70 rms=90 len=30
 
   // 介音专属逻辑：默认滑 + 前鼻/卷微调（无韵核分支）
-  FMT(ipa/j_medial, 75)
+  FMT(ipa/j_medial, 100)
 endphoneme
 
 phoneme w
