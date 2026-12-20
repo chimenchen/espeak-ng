@@ -7,11 +7,13 @@ set -e
 # 上一輪 emscripten 留下的 ucd-tools 物件是 emscripten 格式，會讓原生連結報
 # "file not recognized"（以前沒有清理，導致重跑時原生 make 靜默失敗、phsource 改了卻沒重編）：
 (cd src/ucd-tools && make distclean >/dev/null 2>&1 || true)
-rm -rf src/ucd-tools/src/.libs src/ucd-tools/.libs
+rm -rf src/ucd-tools/src/.libs src/ucd-tools/.libs src/.libs src/libespeak-ng/.libs
 rm -f src/ucd-tools/src/*.o src/ucd-tools/src/*.lo
 
 ./autogen.sh
 ./configure --without-async --without-mbrola --without-sonic
+make clean || true   # 清掉上一輪（可能是 emscripten 格式）的 .o/.lo/.libs，避免原生連結報 file format not recognized
+rm -rf src/.libs src/libespeak-ng/.libs src/ucd-tools/src/.libs
 make
 
 # ---- 2) ucd-tools 用 emscripten 重編 ----
