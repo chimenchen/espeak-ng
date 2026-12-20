@@ -2372,7 +2372,7 @@ endphoneme
 phoneme 44
   stress
   // length 80
-  Tone(86, 86, envelope/p_rise, NULL)
+  Tone(86, 86, envelope/p_level, NULL)
 endphoneme
 
 phoneme 445
