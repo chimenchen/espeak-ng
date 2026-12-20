@@ -373,6 +373,7 @@ cargo run --manifest-path wasm_build_finalizer/Cargo.toml --release -- --root-di
 | `configure: error: cannot run C compiled programs`，config.log 里 `Failed to parse URL from .../conftest.wasm` | emscripten 3.1.8 配上了 Node 18+（emsdk 現在默認裝 Node 24）：`export EM_NODE_JS=$HOME/node16/bin/node`（見 2c） |
 | `for-emscripten.sh` 報 `cd: $'src/ucd-tools\r'` / `No such file or directory: './configure'` | 在 Windows 工作區（CRLF）直接跑：在 WSL 里 `git clone` 一份再用（見 2c） |
 | `emmake make` 報 `python: No such file or directory` | 裝 `python-is-python3`（或把 `python` 軟鏈到 `python3`） |
+| 改了 `phsource/*` 但重建後聲音沒變（`emmake make` 說 Nothing to be done） | 舊版 `for-emscripten.sh` 重跑時，原生 `make` 會因 `src/ucd-tools` 殘留 emscripten 物件而連結失敗（`file format not recognized`）且無 `set -e` 而靜默跳過 → phondata 不會重編；`emscripten/Makefile` 的 worker.data 又沒有 phondata 依賴。已修：`for-emscripten.sh` 加 `set -e` ＋先清 ucd-tools；`Makefile` 加 `$(EM_WORKER_DATA): .../phondata ...`。若用舊方式，手動 `rm emscripten/js/espeakng.worker.data` 再 `emmake make`，或 `python emscripten/repack_data.py` |
 | `espeakng.worker.data` 只有幾百 KB | 階段 A 的原生 `make` 沒跑完（缺 `phondata`/`*_dict`），重新跑 `./configure && make` |
 | 頁面出聲了但音色列表是空的 | `espeakng.worker.data` 裡沒帶 `voices/`（檢查第 4 節校驗） |
 | 換了文件但頁面還是舊聲音 | 走完 finalizer 讓 `?v=` 版本號變；本地調試用無痕窗口或清 SW |

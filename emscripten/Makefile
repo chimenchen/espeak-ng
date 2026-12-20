@@ -116,7 +116,8 @@ EM_CXXFLAGS=-s RESERVED_FUNCTION_POINTERS=2 --memory-init-file 0 -s FORCE_FILESY
 
 all: $(EM_WORKER_JS)
 
-$(EM_WORKER_DATA):
+# phsource 重編後（phondata 等更新）要重新打包，否則 emmake make 會 Nothing to be done
+$(EM_WORKER_DATA): $(EM_DATA_DIR)/phondata $(EM_DATA_DIR)/phontab $(EM_DATA_DIR)/phonindex $(EM_DATA_DIR)/intonations
 	$(EM_FILE_PACKAGER) $@ \
 		--js-output=$(EM_ESPEAKNG_DATA_PACKAGE_JS) \
 		--preload $(EM_DATA_DIR)@$(EM_VIRTUAL_PATH_ESPEAKNG_DATA) \
