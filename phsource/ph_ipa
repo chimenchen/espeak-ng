@@ -4302,8 +4302,8 @@ phoneme r.    //   retroflex
   ipa ɻ
   lengthmod 3
   length 90
-  Vowelout f1=3 f2=1400 -400 300  f3=-400 80 rms=35 len=15 colr=2
-  Vowelin f1=2  f2=1400 -400 300  f3=-400 80
+  Vowelout f1=3 f2=1400 -400 300  f3=-400 80 rms=90 len=50 colr=2
+  Vowelin f1=2  f2=1400 -400 300  f3=-400 80 rms=90 len=30
 
   IF prevPh(isPause) THEN
     // 声母
@@ -4311,7 +4311,7 @@ phoneme r.    //   retroflex
     lengthmod 2.5
   ELSE
     // 介音
-    FMT(ipa/rfx_medial, 90)
+    FMT(ipa/rfx_medial, 100)
     IF nextPh(j) OR nextPh(w) THEN
       lengthmod 2.0
     ENDIF
