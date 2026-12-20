@@ -2148,7 +2148,7 @@ endphoneme
 phoneme 113
   stress
   // length 80
-  Tone(36, 71, envelope/p_113, envelope/vi_5amp)
+  Tone(36, 71, envelope/p_113, NULL)
 endphoneme
 
 phoneme 12
@@ -2202,13 +2202,13 @@ endphoneme
 phoneme 213
   stress
   // length 90
-  Tone(36, 71, envelope/p_214, envelope/vi_5amp)  // FIXME
+  Tone(36, 71, envelope/p_214, NULL)  // FIXME
 endphoneme
 
 phoneme 214
   stress
   // length 90
-  Tone(36, 86, envelope/p_214, envelope/vi_5amp)
+  Tone(36, 86, envelope/p_214, NULL)
 endphoneme
 
 phoneme 2151
@@ -2238,7 +2238,7 @@ endphoneme
 phoneme 223
   stress
   // length 90
-  Tone(52, 71, envelope/p_rise, envelope/vi_5amp)
+  Tone(52, 71, envelope/p_rise, NULL)
 endphoneme
 
 phoneme 23
@@ -2292,7 +2292,7 @@ endphoneme
 phoneme 325
   stress
   // length 90
-  Tone(32, 103, envelope/p_214, envelope/vi_5amp) // 28,58 20 80
+  Tone(32, 103, envelope/p_214, NULL) // 28,58 20 80
 endphoneme
 
 phoneme 33
@@ -2305,7 +2305,7 @@ endphoneme
 phoneme 335  // FIXME
   stress
   // length 90
-  Tone(71, 103, envelope/p_214, envelope/vi_5amp)
+  Tone(71, 103, envelope/p_214, NULL)
 endphoneme
 
 phoneme 34
@@ -2348,19 +2348,19 @@ endphoneme
 phoneme 422
   stress
   // length 80
-  Tone(86, 52, envelope/p_211, envelope/vi_5amp)
+  Tone(86, 52, envelope/p_211, NULL)
 endphoneme
 
 phoneme 423
   stress
   // length 80
-  Tone(86, 52, envelope/p_524, envelope/vi_5amp)
+  Tone(86, 52, envelope/p_524, NULL)
 endphoneme
 
 phoneme 425
   stress
   // length 80
-  Tone(103, 52, envelope/p_425, envelope/vi_5amp)
+  Tone(103, 52, envelope/p_425, NULL)
 endphoneme
 
 phoneme 43
@@ -2378,7 +2378,7 @@ endphoneme
 phoneme 445
   stress
   // length 90
-  Tone(86, 103, envelope/p_rise, envelope/vi_5amp)
+  Tone(86, 103, envelope/p_rise, NULL)
 endphoneme
 
 phoneme 45
@@ -2398,7 +2398,7 @@ phoneme 46
   // Tone(40, 60, envelope/p_rise, NULL)
   // length 180
   // length 80
-  Tone(103, 106, envelope/p_rise, envelope/vi_5amp)
+  Tone(103, 106, envelope/p_rise, NULL)
 endphoneme
 
 phoneme 5
@@ -2458,19 +2458,19 @@ endphoneme
 phoneme 553
   stress
   // length 80
-  Tone(103, 71, envelope/p_553, envelope/vi_5amp)
+  Tone(103, 71, envelope/p_553, NULL)
 endphoneme
 
 phoneme 554
   stress
   // length 80
-  Tone(103, 86, envelope/p_553, envelope/vi_5amp)
+  Tone(103, 86, envelope/p_553, NULL)
 endphoneme
 
 phoneme 556
   stress
   // length 90
-  Tone(103, 128, envelope/p_rise, envelope/vi_5amp)
+  Tone(103, 128, envelope/p_rise, NULL)
 endphoneme
 
 //============================================================
