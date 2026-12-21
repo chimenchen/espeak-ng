@@ -4957,3 +4957,39 @@ phoneme z.L
   Vowelout f1=0 f2=1800 -100 300  f3=-300 80
   FMT(voc/zh, 70) addWav(ufric/sh_rfx, 55)
 endphoneme
+
+phoneme dZ;L
+  vcd alp sib afr
+  ipa d͡ʑ̤
+  lengthmod 2
+  Vowelin f1=2  f2=2700 400 600  f3=300 80 rate len=70
+  Vowelout f1=2  f2=2700 400 600  f3=300 80
+  FMT(dzh/dzh, 75) addWav(ustop/tsh_pzd_unasp, 55)
+endphoneme
+
+phoneme dZ;H
+  vcd alp sib afr
+  ipa d͡ʑ̤ʰ
+  lengthmod 2
+  Vowelin f1=2  f2=2700 400 600  f3=300 80 rate len=70
+  Vowelout f1=2  f2=2700 400 600  f3=300 80
+  FMT(dzh/dzh, 65) addWav(ustop/tsh_pzd, 85)
+endphoneme
+
+phoneme Z;L
+  vcd alp sib frc
+  ipa ʑ̤
+  lengthmod 6
+  Vowelin  f1=2  f2=2700 400 600  f3=300 80 rate len=70
+  Vowelout f1=2  f2=2300 250 300  f3=-300 80 brk
+  FMT(voc/z_pzd, 75) addWav(ufric/sh_pzd, 40)
+endphoneme
+
+phoneme QL
+  vcd vel frc
+  ipa ɣ̤
+  lengthmod 6
+  Vowelin f1=2  f2=2300 200 400  f3=-100 80
+  Vowelout f1=2  f2=2300 250 300  f3=-300 80 brk
+  FMT(voc/Q, 75) addWav(ufric/x_hr, 35)
+endphoneme
