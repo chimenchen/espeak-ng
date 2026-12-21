@@ -2746,13 +2746,13 @@ phoneme n.
 endphoneme
 
 phoneme n^
-  vcd pal nas
+  vcd pal nas sib frc
   ipa ɲ
   lengthmod 2
   Vowelin  f1=3 f2=2500 300 500 f3=100 80 rms=88 len=25
   Vowelout f1=3 f2=2500 300 500 f3=100 80 rms=90 len=30 brk rate
   // 真 ɲ：用硬腭鼻音表 n/nj（原本 n^/n^_ 表 + 40 百分比 s_pzd 噪音又暗又凹陷）
-  FMT(n/nj, 100)
+  FMT(n/nj, 100) addWav(ufric/s_pzd, 50)
 endphoneme
 
 phoneme l'
