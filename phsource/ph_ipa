@@ -3893,10 +3893,14 @@ phoneme i"
   vwl starttype #i endtype #i
   ipa ɨ
   CALL vowel_length_i  // 90, , 180
-  IF nextPh(isVowel) THEN
-    Vowelout f1=1 f2=1700 -100 200  f3=-100 80  rms=20 len=50
+  IF nextPh(j) OR nextPh(w) THEN
+    length 110
+  ELIF nextPh(isVowel) THEN
+    length 85
   ENDIF
-  FMT(vowel/i#_4, 80)
+  Vowelin  f1=0 f2=1600 -150 150 f3=2600 80 rms=85 len=20
+  Vowelout f1=1 f2=1600 -150 150 f3=2500 80 rms=85 len=30
+  FMT(vowel/i#_4, 95)
 endphoneme
 
 phoneme y"
@@ -4284,11 +4288,13 @@ phoneme y
   ipa ɥ
   vwl  starttype #i  endtype #u
   IF nextPh(isVowel) THEN
-    length 150
+    length 80
   ELSE
-    length 250
+    length 200
   ENDIF
-  FMT(vowel/y_2, 60)
+  Vowelin  f1=0 f2=1900 -250 250 f3=-100 80 rms=88 len=25
+  Vowelout f1=0 f2=1700 -250 250 f3=-100 80 rms=88 len=30
+  FMT(vowel/y_2, 95)
 endphoneme
 
 // phoneme r;  // FIXME: placeholder. deprecated.
