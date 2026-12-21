@@ -2887,7 +2887,7 @@ phoneme dz
   IF nextPh(isPause2) THEN
     FMT(voc/z_) addWav(ustop/ts2, 60)
   ENDIF
-  FMT(d/xdz, 130) addWav(ustop/ts2, 40)
+  FMT(d/xdz, 130) addWav(ustop/ts2, 80)
 endphoneme
 
 // phoneme s
