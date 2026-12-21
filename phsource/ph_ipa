@@ -5011,3 +5011,33 @@ phoneme dZh
   Vowelout f1=2 f2=2300 200 400 f3=-100 80
   FMT(dzh/dzh, 70) addWav(ustop/tsh, 70)
 endphoneme
+
+phoneme t;h
+  vls pal stp pzd
+  ipa cʰ
+  lengthmod 2
+  Vowelin f1=0  f2=2700 400 600  f3=300 80 rate len=70
+  Vowelout f1=1  f2=2700 400 600  f3=200 70 len=50 colr=1
+  WAV(ustop/t_pzd, 90)
+  // TODO: ȶʰ (cʰ) 真實現；暫 copy t; 硬腭塞音 + 較強送氣
+endphoneme
+
+phoneme d;
+  vcd pal stp pzd
+  ipa ɟ
+  lengthmod 5
+  Vowelin f1=1  f2=2700 400 600  f3=200 80 rate len=50
+  Vowelout f1=2  f2=2700 400 600  f3=200 80
+  FMT(d/d, 100) addWav(x/d, 60)
+  // TODO: ȡ (ɟ) 真實現；暫 copy d 濁段 + 硬腭過渡
+endphoneme
+
+phoneme d;h
+  vcd pal stp pzd
+  ipa ɟʱ
+  lengthmod 2
+  Vowelin f1=1  f2=2700 400 600  f3=200 80 rate len=50
+  Vowelout f1=2  f2=2700 400 600  f3=200 80
+  FMT(d/d, 65) addWav(ustop/t_, 80)
+  // TODO: ȡʰ (ɟʱ) 真實現；暫 copy d 濁段 + 送氣
+endphoneme
