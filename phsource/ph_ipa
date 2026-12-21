@@ -2833,7 +2833,7 @@ phoneme l
   CALL vowelstart_l
 
   IF nextPhW(#i) THEN
-    VowelStart(l/li)
+    VowelStart(l/li, -45)
   ENDIF
   FMT(l/_l)
 endphoneme
@@ -2887,7 +2887,7 @@ phoneme dz
   IF nextPh(isPause2) THEN
     FMT(voc/z_) addWav(ustop/ts2, 60)
   ENDIF
-  FMT(d/xdz) addWav(ustop/ts2, 140)
+  FMT(d/xdz, 130) addWav(ustop/ts2, 80)
 endphoneme
 
 // phoneme s
