@@ -1,7 +1,7 @@
 name girl10
 language en
 gender female 10
-pitch 240 330
+pitch 204 281
 
 # 儿童+女性，共振峰上移
 formant 0 140 90 100
