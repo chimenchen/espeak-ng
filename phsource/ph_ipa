@@ -4261,18 +4261,17 @@ endphoneme
 
 phoneme w"
   ipa ẅ
-  // liquid
-  // length 70
-  // starttype #u
-  // FMT(vowel/u#_5)
-
+  // ẅ = ʉ 的介音/近音（央圓唇 glide）：用中央圓唇元音表 vowel/yy_4（原本誤用前圓唇 y_2）、
+  // 介音長度縮短（120→70）、補上過渡 Vowelin/Vowelout 並提高過渡音量（避免音量凹陷）
   vwl  starttype #i  endtype #u
   IF nextPh(isVowel) THEN
-    length 120
+    length 70
   ELSE
     length 200
   ENDIF
-  FMT(vowel/y_2, 60)
+  Vowelin  f1=0 f2=1200 -300 300 f3=-100 80 rms=90 len=25
+  Vowelout f1=0 f2=1200 -300 300 f3=-100 80 rms=90 len=40
+  FMT(vowel/yy_4, 100)
 endphoneme
 
 phoneme y
