@@ -2844,10 +2844,10 @@ phoneme L
   ipa ʎ
   lengthmod 2
 
-  Vowelout f1=380 f2=1700 -130 220 f3=2900 110 rms=35 len=15
-  Vowelin  f1=320 f2=2000 -90  260 f3=3100 85  rms=30 len=18
+  Vowelout f1=380 f2=1700 -130 220 f3=2900 110 rms=70 len=20
+  Vowelin  f1=320 f2=2000 -90  260 f3=3100 85  rms=70 len=20
 
-  FMT(ipa/lj, 85)
+  FMT(ipa/lj, 100)
 
   // 声母条件：后元时弱融合（如 ʎa）
   IF nextPh(isVowel) THEN
@@ -4217,8 +4217,8 @@ phoneme j"
   //length 70
 
   // ɨ 介音：過渡加長、提高過渡段音量（原本 rms=20/28 len=8/12 會令介音很輕、與韻核之間出現音量凹陷/突變）
-  Vowelout f1=280 f2=2300 -150 120 f3=2800 90 rms=90 len=50
-  Vowelin  f1=220 f2=2600 -80  180 f3=3400 70 rms=90 len=30
+  Vowelout f1=0 f2=1600 -150 150 f3=2500 90 rms=85 len=30
+  Vowelin  f1=0 f2=1600 -100 150 f3=2600 80 rms=85 len=20
 
   // 介音专属逻辑：默认滑 + 前鼻/卷微调（无韵核分支）
   FMT(ipa/j_medial, 100)
@@ -4307,8 +4307,8 @@ phoneme r.    //   retroflex
   ipa ɻ
   lengthmod 3
   length 90
-  Vowelout f1=3 f2=1400 -400 300  f3=-400 80 rms=90 len=50 colr=2
-  Vowelin f1=2  f2=1400 -400 300  f3=-400 80 rms=90 len=30
+  Vowelout f1=3 f2=1400 -400 300  f3=-400 80 rms=90 len=25 colr=2
+  Vowelin f1=2  f2=1400 -400 300  f3=-400 80 rms=90 len=20
 
   IF prevPh(isPause) THEN
     // 声母
