@@ -2838,6 +2838,7 @@ phoneme l
   FMT(l/_l)
 endphoneme
 
+
 phoneme L
   liquid lat pal
 
@@ -4248,17 +4249,19 @@ endphoneme
 
 phoneme w"
   ipa ẅ
-  // ẅ = ʉ 的介音/近音：短滑音（45ms）、starttype #u（濁鼻音等用圓唇過渡，不走硬腭過渡）
-  // 只用溫和 Vowelout；不加 Vowelin（避免與前面 g / ɦ 的高 F2 過渡打架）。表用中央圓唇 yy_4。
+  // ẅ = ʉ 的介音/近音：央圓唇短滑音（60ms）、starttype #u（濁鼻音等用圓唇過渡）
+  // 表維持 yy_4（不往 w 的 u 表靠，保留 ʉ 與 w 區別）；補輕 Vowelin + Vowelout（60ms）修正濁音/送氣後包絡凹陷。
   vwl  starttype #u  endtype #u
   IF nextPh(isVowel) THEN
-    length 45
+    length 60
   ELSE
     length 200
   ENDIF
-  Vowelout f1=0 f2=900 -200 200 f3=-100 80 rms=85 len=20
+  Vowelin  f1=0 f2=1000 -200 200 f3=-100 80 rms=88 len=20
+  Vowelout f1=0 f2=900 -200 200 f3=-100 80 rms=90 len=25
   FMT(vowel/yy_4, 95)
 endphoneme
+
 
 phoneme y
   ipa ɥ
@@ -4270,8 +4273,9 @@ phoneme y
   ENDIF
   Vowelin  f1=0 f2=1900 -250 250 f3=-100 80 rms=88 len=25
   Vowelout f1=0 f2=1700 -250 250 f3=-100 80 rms=88 len=30
-  FMT(vowel/y_2, 95)
+  FMT(vowel/y#_4, 95)
 endphoneme
+
 
 // phoneme r;  // FIXME: placeholder. deprecated.
 //   vcd alv flp rhotic
@@ -4287,8 +4291,8 @@ endphoneme
 phoneme r.    //   retroflex
   liquid rfx
   ipa ɻ
-  lengthmod 3
-  length 90
+  lengthmod 1.3
+  length 55
   Vowelout f1=3 f2=1400 -400 300  f3=-400 80 rms=90 len=25 colr=2
   Vowelin f1=2  f2=1400 -400 300  f3=-400 80 rms=90 len=20
 
@@ -4298,12 +4302,13 @@ phoneme r.    //   retroflex
     lengthmod 2.5
   ELSE
     // 介音
-    FMT(ipa/rfx_medial, 100)
+    FMT(ipa/rfx_medial, 140)
     IF nextPh(j) OR nextPh(w) THEN
       lengthmod 2.0
     ENDIF
   ENDIF
 endphoneme
+
 
 phoneme r-   // syllabic, deprecated
   vwl  starttype #@  endtype #@
