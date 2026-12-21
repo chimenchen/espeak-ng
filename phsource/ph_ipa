@@ -4403,7 +4403,7 @@ phoneme pH
   Vowelin  f1=0  f2=1000 -50 -100  f3=-200 80 amp=11
   Vowelout f1=0  f2=1000 -500 -350  f3=-300 80 rms=22
   // 洪武正韻全濁平聲 p̤ʰ：清化過渡＋送氣，濁本體 45 + 送氣 95
-  FMT(b/b, 30) addWav(ustop/p_asp, 300)
+  FMT(b/b, 25) addWav(ustop/p_asp, 250)
 endphoneme
 
 
@@ -4492,7 +4492,7 @@ phoneme kH
   lengthmod 2
   Vowelin f1=1  f2=1700 0 200  f3=-300 80 f4
   Vowelout f1=1  f2=1700 0 200  f3=-300 80 f4 rms=30
-  FMT(g/g, 35) addWav(ustop/k_asp, 350)
+  FMT(g/g, 25) addWav(ustop/k_asp, 250)
 endphoneme
 
 
