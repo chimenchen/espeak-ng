@@ -2746,29 +2746,13 @@ phoneme n.
 endphoneme
 
 phoneme n^
-  // vcd pal nas pzd
-  vcd pal nas pzd alp sib frc
+  vcd pal nas
   ipa ɲ
-  lengthmod 4
-  Vowelout f1=3 f2=2500 300 500  f3=100 80  len=45 brk rate
-
-  // IF KlattSynth THEN
-    // VowelStart(klatt/n^@)
-    // FMT(klatt/n^)
-  // ENDIF
-
-  // NextVowelStarts
-    // VowelStart(n^/n^@)
-    // VowelStart(n^/n^a)
-    // VowelStart(n^/n^e)
-    // VowelStart(n^/n^i)
-    // VowelStart(n^/n^o)
-    // VowelStart(n^/n^u)
-  // EndSwitch
-
-  // FMT(n^/n^_)
-  // FMT(n^/n^_) addWav(voc/z_pzd, 80)
-  FMT(n^/n^_) addWav(ufric/s_pzd, 40)
+  lengthmod 2
+  Vowelin  f1=3 f2=2500 300 500 f3=100 80 rms=88 len=25
+  Vowelout f1=3 f2=2500 300 500 f3=100 80 rms=90 len=30 brk rate
+  // 真 ɲ：用硬腭鼻音表 n/nj（原本 n^/n^_ 表 + 40 百分比 s_pzd 噪音又暗又凹陷）
+  FMT(n/nj, 100)
 endphoneme
 
 phoneme l'
