@@ -5042,11 +5042,55 @@ phoneme d;h
   // TODO: ȡʰ (ɟʱ) 真實現；暫 copy d 濁段 + 送氣
 endphoneme
 
-phoneme ˤ
-  ipa ˤ
-  liquid
-  length 1
-  Vowelin f1=0 f2=700 -600 0 f3=-100 80 rms=90 len=80
-  Vowelout f1=0 f2=700 -600 0 f3=-100 80 rms=90 len=80
-  // 咽化修飾音素（原型）：本身無聲，用過渡降低 F2/F3 染色相鄰元音（上古/unt/盛中唐/北宋 ˤ）
+
+phoneme aˤ
+  vwl starttype #a endtype #a
+  ipa aˤ
+  CALL vowel_length_a
+  FMT(vowel/ph_a)
+endphoneme
+
+phoneme iˤ
+  vwl starttype #i endtype #i
+  ipa iˤ
+  CALL vowel_length_i
+  FMT(vowel/ph_i)
+endphoneme
+
+phoneme uˤ
+  vwl starttype #u endtype #u
+  ipa uˤ
+  CALL vowel_length_u
+  FMT(vowel/ph_u)
+endphoneme
+
+phoneme eˤ
+  vwl starttype #e endtype #e
+  ipa eˤ
+  CALL vowel_length_e
+  FMT(vowel/ph_e)
+endphoneme
+
+phoneme oˤ
+  vwl starttype #o endtype #o
+  ipa oˤ
+  CALL vowel_length_e
+  FMT(vowel/ph_o)
+endphoneme
+
+phoneme @ˤ
+  vwl starttype #@ endtype #@
+  ipa əˤ
+  CALL vowel_length_@
+  FMT(vowel/ph_@)
+endphoneme
+
+phoneme Aˤ
+  vwl starttype #a endtype #a
+  ipa ɑˤ
+  CALL vowel_length_a
+  IF nextPh(N) THEN
+    FMT(vowel/ph_aa_2)
+  ENDIF
+  FMT(vowel/ph_a_3)
 endphoneme
