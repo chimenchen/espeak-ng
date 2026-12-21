@@ -3018,6 +3018,67 @@ phoneme dZ;
   FMT(dzh/dzh) addWav(x/dz_pzd)
 endphoneme
 
+phoneme bh
+  vcd blb stp
+  ipa bʱ
+  lengthmod 2
+  Vowelin  f1=2 f2=1000 -500 -300 f3=-300 80
+  Vowelout f1=2 f2=1000 -500 -300 f3=-300 80 brk
+  FMT(b/b, 100) addWav(ustop/p_asp, 100)
+  // TODO: 全濁送氣 bʱ 真實現（暫 copy b 共振峰 + p 送氣噪音）
+endphoneme
+
+phoneme dh
+  vcd alv stp
+  ipa dʱ
+  lengthmod 2
+  Vowelin f1=1 f2=1700 -300 300 f3=-100 80
+  Vowelout f1=2 f2=1700 -300 300 f3=-100 80 brk
+  FMT(d/d, 100) addWav(ustop/t_, 100)
+  // TODO: 全濁送氣 dʱ 真實現（暫 copy d 共振峰 + t 送氣噪音）
+endphoneme
+
+phoneme gh
+  vcd vel stp
+  ipa ɡʱ
+  lengthmod 2
+  Vowelin f1=2 f2=2300 200 300 f3=-300 80
+  Vowelout f1=2 f2=2300 250 300 f3=-300 80 brk
+  FMT(g/g, 100) addWav(ustop/k_asp, 100)
+  // TODO: 全濁送氣 ɡʱ 真實現（暫 copy g 共振峰 + k 送氣噪音）
+endphoneme
+
+phoneme dzh
+  vcd alv afr sib
+  ipa dzʱ
+  lengthmod 5
+  Vowelin f1=1 f2=1700 -300 300 f3=-100 80 len=50
+  Vowelout f1=2 f2=1700 -300 300 f3=-100 80
+  FMT(d/xdz, 130) addWav(ustop/ts, 90)
+  // TODO: 全濁送氣 dzʱ 真實現（暫 copy dz 濁段 + ts 送氣噪音）
+endphoneme
+
+phoneme dz.h
+  vcd alp sib afr
+  ipa dʐʱ
+  lengthmod 5
+  Vowelin f1=2 f2=2700 400 600 f3=300 80 len=70
+  Vowelout f1=2 f2=2700 400 600 f3=300 80
+  FMT(dzh/dzh, 100) addWav(ustop/ts_rfx, 80)
+  // TODO: 全濁送氣 dʐʱ 真實現（暫 copy dz. 濁段 + 卷舌送氣噪音）
+endphoneme
+
+phoneme dZ;h
+  vcd alp sib afr
+  ipa dʑʱ
+  lengthmod 5
+  Vowelin f1=2 f2=2700 400 600 f3=300 80 len=70
+  Vowelout f1=2 f2=2700 400 600 f3=300 80
+  FMT(dzh/dzh, 100) addWav(ustop/tsh_pzd, 80)
+  // TODO: 全濁送氣 dʑʱ 真實現（暫 copy dZ; 濁段 + 齦腭送氣噪音）
+endphoneme
+
+
 phoneme S;
   vls pla frc sib
   lengthmod 2
