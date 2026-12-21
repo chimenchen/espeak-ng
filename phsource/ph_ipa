@@ -4307,13 +4307,14 @@ phoneme w"
   // 表維持 yy_4（不往 w 的 u 表靠，保留 ʉ 與 w 區別）；補輕 Vowelin + Vowelout（60ms）修正濁音/送氣後包絡凹陷。
   vwl  starttype #u  endtype #u
   IF nextPh(isVowel) THEN
-    length 60
+    length 72
   ELSE
     length 200
   ENDIF
-  Vowelin  f1=0 f2=1000 -200 200 f3=-100 80 rms=88 len=20
-  Vowelout f1=0 f2=900 -200 200 f3=-100 80 rms=90 len=25
-  FMT(vowel/yy_4, 95)
+  // 稍微加長/加響（72ms、rms 92/94、amp 108）令 ẅ 在 gL/g 等後更清楚；音色仍 yy_4
+  Vowelin  f1=0 f2=1000 -200 200 f3=-100 80 rms=92 len=25
+  Vowelout f1=0 f2=900 -200 200 f3=-100 80 rms=94 len=28
+  FMT(vowel/yy_4, 108)
 endphoneme
 
 
