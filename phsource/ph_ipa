@@ -4993,3 +4993,21 @@ phoneme QL
   Vowelout f1=2  f2=2300 250 300  f3=-300 80 brk
   FMT(voc/Q, 75) addWav(ufric/x_hr, 35)
 endphoneme
+
+phoneme d.h
+  vcd rfx stp
+  ipa ɖʱ
+  lengthmod 2
+  Vowelin f1=2  f2=1700 -300 300 f3=-100 80 amp=16
+  Vowelout f1=2 f2=1700 -300 300 f3=-100 80
+  FMT(d/d, 65) addWav(ustop/t_, 80)
+endphoneme
+
+phoneme dZh
+  vcd pla afr sib
+  ipa dʒʱ
+  lengthmod 5
+  Vowelin f1=2 f2=2300 200 400 f3=-100 80 rate len=50
+  Vowelout f1=2 f2=2300 200 400 f3=-100 80
+  FMT(dzh/dzh, 70) addWav(ustop/tsh, 70)
+endphoneme
