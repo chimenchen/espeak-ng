@@ -2817,7 +2817,7 @@ phoneme l
   CALL vowelstart_l
 
   IF nextPhW(#i) THEN
-    VowelStart(l/li, -45)
+    VowelStart(l/li)
   ENDIF
   FMT(l/_l)
 endphoneme
@@ -3165,18 +3165,16 @@ phoneme ?
 endphoneme
 
 phoneme j
-  vwl starttype #i endtype #i
+  liquid pal
   lengthmod 1
-
   IF nextPhW(i) THEN
     WAV(NULL)
   ELIF nextPh(isVowel) THEN
     length 50
     Vowelin  f1=0 f2=2300 -200 180 f3=2900 80 rms=88 len=20
     Vowelout f1=0 f2=2200 -200 180 f3=2900 80 rms=88 len=25
-    FMT(vowel/i, 95)
+    FMT(j/_j)
   ELSE
-    // 韻尾 j：對齊 w 韻尾，加 Vowelin 過渡並縮短
     IF thisPh(isWordEnd) THEN
       length 100
     ELSE
@@ -3515,7 +3513,7 @@ phoneme r    //   retroflex
     lengthmod 2.0
   ELSE
     // 介音
-    FMT(ipa/rfx_medial, 140) addWav(r3/r_trill_z.wav, 30)
+    FMT(ipa/rfx_medial, 100) addWav(r3/r_trill_z.wav, 30)
     IF nextPh(j) OR nextPh(w) THEN
       lengthmod 2.0
     ENDIF
@@ -4380,29 +4378,23 @@ phoneme ui
 endphoneme
 
 phoneme j"
-  vwl starttype #i endtype #i
+  liquid starttype #i
   ipa j̈
   unstressed
-  lengthmod 0.8  // 基线短促（*0.8，原 70 → ~56ms），介音快速滑过
-  //length 70
-
-  // ɨ 介音：過渡加長、提高過渡段音量（原本 rms=20/28 len=8/12 會令介音很輕、與韻核之間出現音量凹陷/突變）
+  lengthmod 0.8
   Vowelout f1=0 f2=1600 -150 150 f3=2500 90 rms=85 len=30
   Vowelin  f1=0 f2=1600 -100 150 f3=2600 80 rms=85 len=20
-
-  // 介音专属逻辑：默认滑 + 前鼻/卷微调（无韵核分支）
   FMT(ipa/j_medial, 100)
 endphoneme
 
 phoneme w
-  vwl starttype #u endtype #u
+  liquid starttype #u
   unstressed
-
   IF nextPh(isVowel) THEN
     length 40
     Vowelin  f1=0 f2=800 -200 150 f3=-100 80 rms=88 len=25
     Vowelout f1=0 f2=900 -200 150 f3=-100 80 rms=88 len=20
-    FMT(vowel/u, 95)
+    FMT(vietnam/_w)
   ELIF prevPh(isVowel) THEN
     IF thisPh(isWordEnd) THEN
       length 100
@@ -4412,34 +4404,32 @@ phoneme w
     Vowelin  f1=0 f2=800 -200 150 f3=-100 80 rms=88 len=25
     FMT(vowel/u, 95)
   ELSE
-    // no vowel follows
     length 80
     Vowelout len=20 rms=20
-    FMT(vowel/u, 95)
+    FMT(vietnam/_w)
   ENDIF
 endphoneme
 
 
 phoneme w"
   ipa ẅ
-  // ẅ = ʉ 的介音/近音：央圓唇短滑音（60ms）、starttype #u（濁鼻音等用圓唇過渡）
-  // 表維持 yy_4（不往 w 的 u 表靠，保留 ʉ 與 w 區別）；補輕 Vowelin + Vowelout（60ms）修正濁音/送氣後包絡凹陷。
-  vwl  starttype #u  endtype #u
+  // ẅ = ʉ 的介音/近音：liquid 類型（不當元音核，避免歌唱插入預設調/截短）
+  liquid starttype #u
   IF nextPh(isVowel) THEN
-    length 72
+    length 60
   ELSE
     length 200
   ENDIF
-  // 稍微加長/加響（72ms、rms 92/94、amp 108）令 ẅ 在 gL/g 等後更清楚；音色仍 yy_4
-  Vowelin  f1=0 f2=1000 -200 200 f3=-100 80 rms=92 len=25
-  Vowelout f1=0 f2=900 -200 200 f3=-100 80 rms=94 len=28
-  FMT(vowel/yy_4, 108)
+  Vowelin  f1=0 f2=1000 -200 200 f3=-100 80 rms=88 len=20
+  Vowelout f1=0 f2=900 -200 200 f3=-100 80 rms=88 len=25
+  VowelStart(vowel/yy_4)
+  FMT(vowel/yy_4, 80)
 endphoneme
 
 
 phoneme y
   ipa ɥ
-  vwl  starttype #i  endtype #u
+  liquid starttype #i
   IF nextPh(isVowel) THEN
     length 80
   ELSE
@@ -4476,7 +4466,7 @@ phoneme r.    //   retroflex
     lengthmod 2.5
   ELSE
     // 介音
-    FMT(ipa/rfx_medial, 140)
+    FMT(ipa/rfx_medial, 100)
     IF nextPh(j) OR nextPh(w) THEN
       lengthmod 2.0
     ENDIF
@@ -4942,7 +4932,7 @@ phoneme bL
   lengthmod 2
   Vowelin  f1=0  f2=1000 -50 -100  f3=-200 80 amp=11
   Vowelout f1=0  f2=1000 -500 -350  f3=-300 80 rms=22
-  FMT(b/b, 75) addWav(ustop/p_asp, 70)
+  FMT(b/b, 90) addWav(ustop/p_asp, 55)
   // 濁音為主氣聲（b̤）：與偏清清化過渡 p̤(pL) 分開
 endphoneme
 
@@ -5284,12 +5274,13 @@ phoneme ɱ
 endphoneme
 
 phoneme ɰ
-  vwl starttype #@ endtype #@
+  liquid starttype #@
   unstressed
   length 50
   Vowelin f1=0 f2=1200 -200 200 f3=-100 80 rms=90 len=20
   Vowelout f1=0 f2=1200 -200 200 f3=-100 80 rms=90 len=20
-  FMT(vowel/uu#_2, 150)
+  VowelStart(vowel/uu#_2)
+  FMT(vowel/uu#_2, 120)
 endphoneme
 
 phoneme W"
@@ -5313,7 +5304,7 @@ phoneme ɹ    //   retroflex
     lengthmod 2.5
   ELSE
     // 介音
-    FMT(ipa/rfx_medial, 140)
+    FMT(ipa/rfx_medial, 100)
     IF nextPh(j) OR nextPh(w) THEN
       lengthmod 2.0
     ENDIF
@@ -5322,12 +5313,13 @@ endphoneme
 
 
 phoneme Q"
-  vwl starttype #@ endtype #@
+  liquid starttype #@
   unstressed
   length 50
   Vowelin f1=0 f2=1200 -200 200 f3=-100 80 rms=90 len=20
   Vowelout f1=0 f2=1200 -200 200 f3=-100 80 rms=90 len=20
-  FMT(vowel/uu#_2, 150)
+  VowelStart(vowel/uu#_2)
+  FMT(vowel/uu#_2, 120)
 endphoneme
 
 phoneme ʍ
