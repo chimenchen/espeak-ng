@@ -5213,7 +5213,7 @@ phoneme iw
   FMT(vdiph2/iu)
 endphoneme
 
-phoneme ɜ
+phoneme V"
   vwl starttype #@ endtype #@
   ipa ɜ
   CALL vowel_length_@
@@ -5223,13 +5223,13 @@ endphoneme
 phoneme O~
   vwl starttype #o endtype #o
   ipa ɔ~
-  length 190
+  CALL vowel_length_o
   FMT(ipa/ph_O_n)
 endphoneme
 
 phoneme @~
   vwl starttype #@ endtype #@
   ipa ə~
-  length 190
+  CALL vowel_length_@
   FMT(ipa/ph_at_n)
 endphoneme
