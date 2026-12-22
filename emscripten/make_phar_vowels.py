@@ -52,6 +52,7 @@ for src, dst in [
     shift(src, dst)
 # ɜ（lidai）：由 @ 微調；@~ / O~ 鼻化元音表
 shift('@', 'ph_3', f1f=1.08, f2f=0.95, f3f=0.98)
+shift('@', 'ph_oe_c', f1f=1.02, f2f=0.90, f3f=0.95)
 shift('e#_n', 'ph_at_n', f1f=0.92, f2f=0.86, f3f=0.96, base=VNAS)
 shutil.copyfile(os.path.join(VNAS, 'oo_n'), os.path.join(DST, 'ph_O_n'))
 print('generated', sorted(os.listdir(DST)))

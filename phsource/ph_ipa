@@ -5271,3 +5271,40 @@ phoneme ɱ
     FMT(m/m_)
   ENDIF
 endphoneme
+
+phoneme ɰ
+  vcd vel frc
+  ipa ɰ
+  lengthmod 4
+  Vowelin f1=2  f2=2300 200 400  f3=-100 80
+  Vowelout f1=2  f2=2300 250 300  f3=-300 80
+  FMT(voc/Q, 90)
+endphoneme
+
+phoneme W"
+  vwl starttype #@ endtype #@
+  ipa ɞ
+  CALL vowel_length_@
+  FMT(ipa/ph_oe_c)
+endphoneme
+
+phoneme ɹ    //   retroflex
+  liquid rfx
+  ipa ɹ
+  lengthmod 1.3
+  length 55
+  Vowelout f1=3 f2=1400 -400 300  f3=-400 80 rms=90 len=25 colr=2
+  Vowelin f1=2  f2=1400 -400 300  f3=-400 80 rms=90 len=20
+
+  IF prevPh(isPause) THEN
+    // 声母
+    FMT(ipa/rfx_initial, 110) addWav(vocw/zh_rfx, 50)
+    lengthmod 2.5
+  ELSE
+    // 介音
+    FMT(ipa/rfx_medial, 140)
+    IF nextPh(j) OR nextPh(w) THEN
+      lengthmod 2.0
+    ENDIF
+  ENDIF
+endphoneme
