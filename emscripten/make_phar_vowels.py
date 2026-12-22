@@ -8,11 +8,12 @@ import os, shutil, struct
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 VOW = os.path.join(ROOT, 'phsource', 'vowel')
+VNAS = os.path.join(ROOT, 'phsource', 'vnasal')
 DST = os.path.join(ROOT, 'phsource', 'ipa')
 os.makedirs(DST, exist_ok=True)
 
-def shift(src, dst, f2f=0.94, f3f=0.97):
-    b = bytearray(open(os.path.join(VOW, src), 'rb').read())
+def shift(src, dst, f1f=1.0, f2f=0.94, f3f=0.97, base=VOW):
+    b = bytearray(open(os.path.join(base, src), 'rb').read())
     id1, id2 = struct.unpack_from('<II', b, 0)
     nl = struct.unpack_from('<I', b, 8)[0]
     off = 12 + nl
@@ -27,12 +28,10 @@ def shift(src, dst, f2f=0.94, f3f=0.97):
             off += 4
         for ix in range(9):
             fq, bw, pf, ph, pw, pr = struct.unpack_from('<6h', b, off)
-            if ix == 2:
-                struct.pack_into('<h', b, off, int(round(fq * f2f)))
-                struct.pack_into('<h', b, off + 4, int(round(pf * f2f)))
-            elif ix == 3:
-                struct.pack_into('<h', b, off, int(round(fq * f3f)))
-                struct.pack_into('<h', b, off + 4, int(round(pf * f3f)))
+            fac = {1: f1f, 2: f2f, 3: f3f}.get(ix)
+            if fac is not None:
+                struct.pack_into('<h', b, off, int(round(fq * fac)))
+                struct.pack_into('<h', b, off + 4, int(round(pf * fac)))
             off += 12
             if ft == 2:
                 off += 6
@@ -51,4 +50,8 @@ for src, dst in [
     ('a_3', 'ph_alpha'), ('aa_2', 'ph_aan'),
 ]:
     shift(src, dst)
+# ɜ（lidai）：由 @ 微調；@~ / O~ 鼻化元音表
+shift('@', 'ph_3', f1f=1.08, f2f=0.95, f3f=0.98)
+shift('e#_n', 'ph_at_n', f1f=0.92, f2f=0.86, f3f=0.96, base=VNAS)
+shutil.copyfile(os.path.join(VNAS, 'oo_n'), os.path.join(DST, 'ph_O_n'))
 print('generated', sorted(os.listdir(DST)))

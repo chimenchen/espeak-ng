@@ -5212,3 +5212,24 @@ phoneme iw
   length 230
   FMT(vdiph2/iu)
 endphoneme
+
+phoneme ɜ
+  vwl starttype #@ endtype #@
+  ipa ɜ
+  CALL vowel_length_@
+  FMT(ipa/ph_3)
+endphoneme
+
+phoneme O~
+  vwl starttype #o endtype #o
+  ipa ɔ~
+  length 190
+  FMT(ipa/ph_O_n)
+endphoneme
+
+phoneme @~
+  vwl starttype #@ endtype #@
+  ipa ə~
+  length 190
+  FMT(ipa/ph_at_n)
+endphoneme
