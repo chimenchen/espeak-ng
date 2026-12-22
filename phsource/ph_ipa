@@ -5347,3 +5347,19 @@ phoneme j̊
   Vowelout f1=0 f2=2200 200 300 f3=2900 80 rms=88 len=20
   WAV(ipa/jh_noise, 10)
 endphoneme
+
+phoneme ɔ̞
+  vwl starttype #o endtype #o
+  ipa ɔ̞
+  CALL vowel_length_o
+  FMT(ipa/ph_o_lower)
+endphoneme
+
+phoneme ʡ
+  vls phr stp
+  ipa ʡ
+  lengthmod 3
+  Vowelin glstop
+  Vowelout glstop
+  WAV(ustop/q, 8)
+endphoneme
