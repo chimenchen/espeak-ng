@@ -3546,6 +3546,26 @@ procedure vowel_length_a
   ENDIF
 endprocedure
 
+procedure phar_vowel_length_a
+  IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
+	length 165
+  ELIF nextPhW(w) THEN
+    IF next2PhW(p) OR next2PhW(t) OR next2PhW(k) OR next2PhW(?) THEN
+	  length 143
+    ELSE
+	  length 220
+    ENDIF
+  ELIF nextPhW(u) THEN
+	  length 198
+  ELIF nextPhW(n) OR nextPhW(m) OR nextPhW(N) THEN
+	length 198
+  ELIF nextPhW(isVowel) OR prevPhW(isVowel) THEN
+	length 220
+  ELSE
+    length 275
+  ENDIF
+endprocedure
+
 procedure vowel_length_@
   IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
 	length 150
@@ -3561,6 +3581,24 @@ procedure vowel_length_@
 	length 185
   ELSE
     length 230
+  ENDIF
+endprocedure
+
+procedure phar_vowel_length_@
+  IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
+	length 165
+  ELIF nextPhW(w) THEN
+    IF next2PhW(p) OR next2PhW(t) OR next2PhW(k) OR next2PhW(?) THEN
+	  length 143
+    ELSE
+	  length 198
+    ENDIF
+  ELIF nextPhW(n) OR nextPhW(m) OR nextPhW(N) THEN
+	length 198
+  ELIF nextPh(isNotVowel) THEN
+	length 204
+  ELSE
+    length 253
   ENDIF
 endprocedure
 
@@ -3626,6 +3664,26 @@ procedure vowel_length_e
   ENDIF
 endprocedure
 
+procedure phar_vowel_length_e
+  IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
+	length 148
+  ELIF nextPhW(w) THEN
+    IF next2PhW(p) OR next2PhW(t) OR next2PhW(k) OR next2PhW(?) THEN
+	  length 143
+    ELSE
+	  length 198
+    ENDIF
+  ELIF nextPhW(u) THEN
+	length 198
+  ELIF nextPhW(n) OR nextPhW(m) OR nextPhW(N) THEN
+	length 198
+  ELIF nextPhW(isNotVowel) THEN
+	length 198
+  ELSE
+    length 242
+  ENDIF
+endprocedure
+
 procedure vowel_length_e_short
   IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
 	length 90
@@ -3674,6 +3732,30 @@ procedure vowel_length_u
   ENDIF
 endprocedure
 
+procedure phar_vowel_length_u
+  IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
+	length 165
+  ELIF nextPhW(w) THEN
+    IF next2PhW(p) OR next2PhW(t) OR next2PhW(k) OR next2PhW(?) THEN
+	  length 143
+    ELSE
+	  length 220
+    ENDIF
+  ELIF nextPhW(n) OR nextPhW(m) OR nextPhW(N) THEN
+	length 198  // 150
+  ELIF nextPhW(i) THEN
+	length 209  // 170
+  ELIF nextPhW(isVowel) THEN
+	length 88
+  ELIF thisPh(isWordEnd) AND prevPhW(isNotVowel) THEN
+	length 253  // 200
+  ELIF nextPhW(isNotVowel) THEN
+	length 220  // 170
+  ELSE
+    length 253  // 210
+  ENDIF
+endprocedure
+
 procedure vowel_length_i_long
   IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
 	length 240  // 180
@@ -3703,6 +3785,26 @@ procedure vowel_length_i
 	length 230  // 200
   ELSE
     length 200  // 180
+  ENDIF
+endprocedure
+
+procedure phar_vowel_length_i
+  IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
+	length 132
+  ELIF nextPhW(w) THEN
+    IF next2PhW(p) OR next2PhW(t) OR next2PhW(k) OR next2PhW(?) THEN
+	  length 110
+    ELSE
+	  length 99
+    ENDIF
+  ELIF nextPhW(n) OR nextPhW(m) OR nextPhW(N) THEN
+	length 198  // 150
+  ELIF nextPhW(isVowel) OR nextPhW(w) THEN
+	length 99
+  ELIF thisPh(isWordEnd) AND prevPhW(isNotVowel) THEN
+	length 253  // 200
+  ELSE
+    length 220  // 180
   ENDIF
 endprocedure
 
@@ -5047,49 +5149,49 @@ endphoneme
 phoneme aˤ
   vwl starttype #a endtype #a
   ipa aˤ
-  CALL vowel_length_a
+  CALL phar_vowel_length_a
   FMT(ipa/ph_a)
 endphoneme
 
 phoneme iˤ
   vwl starttype #i endtype #i
   ipa iˤ
-  CALL vowel_length_i
+  CALL phar_vowel_length_i
   FMT(ipa/ph_i)
 endphoneme
 
 phoneme uˤ
   vwl starttype #u endtype #u
   ipa uˤ
-  CALL vowel_length_u
+  CALL phar_vowel_length_u
   FMT(ipa/ph_u)
 endphoneme
 
 phoneme eˤ
   vwl starttype #e endtype #e
   ipa eˤ
-  CALL vowel_length_e
+  CALL phar_vowel_length_e
   FMT(ipa/ph_e)
 endphoneme
 
 phoneme oˤ
   vwl starttype #o endtype #o
   ipa oˤ
-  CALL vowel_length_e
+  CALL phar_vowel_length_e
   FMT(ipa/ph_o)
 endphoneme
 
 phoneme @ˤ
   vwl starttype #@ endtype #@
   ipa əˤ
-  CALL vowel_length_@
+  CALL phar_vowel_length_@
   FMT(ipa/ph_at)
 endphoneme
 
 phoneme Aˤ
   vwl starttype #a endtype #a
   ipa ɑˤ
-  CALL vowel_length_a
+  CALL phar_vowel_length_a
   IF nextPh(N) THEN
     FMT(ipa/ph_aan)
   ENDIF
