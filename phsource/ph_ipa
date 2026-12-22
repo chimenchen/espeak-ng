@@ -3511,11 +3511,11 @@ phoneme r    //   retroflex
 
   IF prevPh(isPause) THEN
     // 声母
-    FMT(ipa/rfx_initial, 110) addWav(r3/r_trill_z.wav, 100)
+    FMT(ipa/rfx_initial, 110) addWav(r3/r_trill_z.wav, 60)
     lengthmod 2.0
   ELSE
     // 介音
-    FMT(ipa/rfx_medial, 140) addWav(r3/r_trill_z.wav, 100)
+    FMT(ipa/rfx_medial, 140) addWav(r3/r_trill_z.wav, 60)
     IF nextPh(j) OR nextPh(w) THEN
       lengthmod 2.0
     ENDIF
@@ -5336,14 +5336,14 @@ phoneme ʍ
   lengthmod 3
   Vowelin  f1=0 f2=1000 -200 150 f3=-100 80 rms=88 len=25
   Vowelout f1=0 f2=900 -200 150 f3=-100 80 rms=88 len=20
-  WAV(h/hu, 255) addWav(ufric/x_hr, 60)
+  WAV(ipa/wh_w, 35)
 endphoneme
 
 phoneme j̊
   vls pal frc
   ipa j̊
   lengthmod 3
-  Vowelin  f1=0 f2=2700 400 600 f3=200 70
-  Vowelout f1=0 f2=2700 400 600 f3=200 70 rms=20
-  WAV(ufric/ch, 180)
+  Vowelin  f1=0 f2=2300 200 300 f3=2900 80 rms=88 len=25
+  Vowelout f1=0 f2=2200 200 300 f3=2900 80 rms=88 len=20
+  WAV(ipa/jh_noise, 35)
 endphoneme
