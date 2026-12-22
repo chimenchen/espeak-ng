@@ -3176,8 +3176,13 @@ phoneme j
     Vowelout f1=0 f2=2200 -200 180 f3=2900 80 rms=88 len=25
     FMT(vowel/i, 95)
   ELSE
-    // no vowel follows
-    Vowelout len=70
+    // 韻尾 j：對齊 w 韻尾，加 Vowelin 過渡並縮短
+    IF thisPh(isWordEnd) THEN
+      length 100
+    ELSE
+      length 60
+    ENDIF
+    Vowelin  f1=0 f2=2300 -200 180 f3=2900 80 rms=88 len=25
     FMT(j/j_)
   ENDIF
 endphoneme
