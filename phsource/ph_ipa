@@ -4393,6 +4393,7 @@ phoneme w
     ELSE
       length 60
     ENDIF
+    Vowelin  f1=0 f2=800 -200 150 f3=-100 80 rms=88 len=25
     FMT(vowel/u, 95)
   ELSE
     // no vowel follows
@@ -5196,4 +5197,18 @@ phoneme Aˤ
     FMT(ipa/ph_aan)
   ENDIF
   FMT(ipa/ph_alpha)
+endphoneme
+
+phoneme iu
+  vwl starttype #i endtype #u
+  ipa iu
+  length 230
+  FMT(vdiph2/iu)
+endphoneme
+
+phoneme iw
+  vwl starttype #i endtype #u
+  ipa iw
+  length 230
+  FMT(vdiph2/iu)
 endphoneme
