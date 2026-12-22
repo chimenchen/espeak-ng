@@ -2505,7 +2505,7 @@ endphoneme
 // phoneme b
 // endphoneme
 
-phoneme mh
+phoneme m̥
   vls blb nas
   lengthmod 2.5
   ipa m̥
@@ -2627,7 +2627,7 @@ phoneme N
   ENDIF
 endphoneme
 
-phoneme nh
+phoneme n̥
   vls alv nas
   ipa n̥
   lengthmod 6
@@ -2768,7 +2768,7 @@ phoneme l'
   FMT(l/_l) addWav(ustop/ts, 140)
 endphoneme
 
-phoneme lh  //voiceless
+phoneme l̥  //voiceless
   vls alv frc  // liquid
   ipa l̥
   lengthmod 3
@@ -3108,7 +3108,7 @@ endphoneme
 // phoneme g
 // endphoneme
 
-phoneme Nh
+phoneme ŋ̊
   vls vel nas
   lengthmod 6
   ipa ŋ̊
@@ -3475,7 +3475,7 @@ phoneme Q
   FMT(voc/Q) addWav(vocw/Q)
 endphoneme
 
-phoneme rh
+phoneme r̥
   liquid rfx vls
   lengthmod 2
   ipa r̥
@@ -3505,17 +3505,17 @@ phoneme r    //   retroflex
   liquid rfx
   ipa r
   lengthmod 1.3
-  length 55
+  length 70
   Vowelout f1=3 f2=1400 -400 300  f3=-400 80 rms=90 len=25 colr=2
   Vowelin f1=2  f2=1400 -400 300  f3=-400 80 rms=90 len=20
 
   IF prevPh(isPause) THEN
     // 声母
-    FMT(ipa/rfx_initial, 110) addWav(vocw/zh_rfx, 50)
-    lengthmod 2.5
+    FMT(ipa/rfx_initial, 110) addWav(r3/r_trill_z.wav, 100)
+    lengthmod 2.0
   ELSE
     // 介音
-    FMT(ipa/rfx_medial, 140)
+    FMT(ipa/rfx_medial, 140) addWav(r3/r_trill_z.wav, 100)
     IF nextPh(j) OR nextPh(w) THEN
       lengthmod 2.0
     ENDIF
@@ -5330,20 +5330,20 @@ phoneme Q"
   FMT(vowel/uu#_2, 150)
 endphoneme
 
-phoneme wh
+phoneme ʍ
   vls lbv frc
   ipa ʍ
   lengthmod 3
   Vowelin  f1=0 f2=1000 -200 150 f3=-100 80 rms=88 len=25
   Vowelout f1=0 f2=900 -200 150 f3=-100 80 rms=88 len=20
-  WAV(ufric/x_hr, 40)
+  WAV(h/hu, 255) addWav(ufric/x_hr, 60)
 endphoneme
 
-phoneme jh
+phoneme j̊
   vls pal frc
   ipa j̊
   lengthmod 3
   Vowelin  f1=0 f2=2700 400 600 f3=200 70
   Vowelout f1=0 f2=2700 400 600 f3=200 70 rms=20
-  WAV(vietnam/ch, 30)
+  WAV(ufric/ch, 180)
 endphoneme
