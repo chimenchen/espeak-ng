@@ -5043,3 +5043,55 @@ phoneme d;h
 endphoneme
 
 
+
+phoneme aˤ
+  vwl starttype #a endtype #a
+  ipa aˤ
+  CALL vowel_length_a
+  FMT(ipa/ph_a)
+endphoneme
+
+phoneme iˤ
+  vwl starttype #i endtype #i
+  ipa iˤ
+  CALL vowel_length_i
+  FMT(ipa/ph_i)
+endphoneme
+
+phoneme uˤ
+  vwl starttype #u endtype #u
+  ipa uˤ
+  CALL vowel_length_u
+  FMT(ipa/ph_u)
+endphoneme
+
+phoneme eˤ
+  vwl starttype #e endtype #e
+  ipa eˤ
+  CALL vowel_length_e
+  FMT(ipa/ph_e)
+endphoneme
+
+phoneme oˤ
+  vwl starttype #o endtype #o
+  ipa oˤ
+  CALL vowel_length_e
+  FMT(ipa/ph_o)
+endphoneme
+
+phoneme @ˤ
+  vwl starttype #@ endtype #@
+  ipa əˤ
+  CALL vowel_length_@
+  FMT(ipa/ph_at)
+endphoneme
+
+phoneme Aˤ
+  vwl starttype #a endtype #a
+  ipa ɑˤ
+  CALL vowel_length_a
+  IF nextPh(N) THEN
+    FMT(ipa/ph_aan)
+  ENDIF
+  FMT(ipa/ph_alpha)
+endphoneme
