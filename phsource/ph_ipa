@@ -5308,3 +5308,13 @@ phoneme ɹ    //   retroflex
     ENDIF
   ENDIF
 endphoneme
+
+
+phoneme Q"
+  vwl starttype #@ endtype #@
+  unstressed
+  length 50
+  Vowelin f1=0 f2=1200 -200 200 f3=-100 80 rms=90 len=20
+  Vowelout f1=0 f2=1200 -200 200 f3=-100 80 rms=90 len=20
+  FMT(vowel/uu#_2, 150)
+endphoneme
