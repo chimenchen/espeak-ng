@@ -13,4 +13,14 @@ export PATH="$HOME/node16/bin:$PATH"
 export EM_NODE_JS="$HOME/node16/bin/node"
 cd "$(dirname "$0")/.."
 bash for-emscripten.sh
+# 讓 worker.data 請求帶上 same query string (cache busting，與 worker.js 的 ?v= 同步)
+python3 - <<'PYEOF'
+p='emscripten/js/espeakng.worker.js'
+s=open(p,encoding='utf-8',errors='replace').read()
+old='var REMOTE_PACKAGE_BASE="espeakng.worker.data";'
+new='var REMOTE_PACKAGE_BASE="espeakng.worker.data"+(typeof location!=="undefined"?location.search:"");'
+if old in s:
+    open(p,'w',encoding='utf-8',errors='replace',newline='
+').write(s.replace(old,new,1))
+PYEOF
 ls -l emscripten/js/espeakng.js emscripten/js/espeakng.worker.js emscripten/js/espeakng.worker.data
