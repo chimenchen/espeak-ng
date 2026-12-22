@@ -2505,7 +2505,7 @@ endphoneme
 // phoneme b
 // endphoneme
 
-phoneme mh
+phoneme m̥
   vls blb nas
   lengthmod 2.5
   ipa m̥
@@ -2627,7 +2627,7 @@ phoneme N
   ENDIF
 endphoneme
 
-phoneme nh
+phoneme n̥
   vls alv nas
   ipa n̥
   lengthmod 6
@@ -2746,29 +2746,13 @@ phoneme n.
 endphoneme
 
 phoneme n^
-  // vcd pal nas pzd
-  vcd pal nas pzd alp sib frc
+  vcd pal nas sib frc
   ipa ɲ
-  lengthmod 4
-  Vowelout f1=3 f2=2500 300 500  f3=100 80  len=45 brk rate
-
-  // IF KlattSynth THEN
-    // VowelStart(klatt/n^@)
-    // FMT(klatt/n^)
-  // ENDIF
-
-  // NextVowelStarts
-    // VowelStart(n^/n^@)
-    // VowelStart(n^/n^a)
-    // VowelStart(n^/n^e)
-    // VowelStart(n^/n^i)
-    // VowelStart(n^/n^o)
-    // VowelStart(n^/n^u)
-  // EndSwitch
-
-  // FMT(n^/n^_)
-  // FMT(n^/n^_) addWav(voc/z_pzd, 80)
-  FMT(n^/n^_) addWav(ufric/s_pzd, 40)
+  lengthmod 2
+  Vowelin  f1=3 f2=2500 300 500 f3=100 80 rms=88 len=25
+  Vowelout f1=3 f2=2500 300 500 f3=100 80 rms=90 len=30 brk rate
+  // 真 ɲ：用硬腭鼻音表 n/nj（原本 n^/n^_ 表 + 40 百分比 s_pzd 噪音又暗又凹陷）
+  FMT(n/nj, 100) addWav(ufric/s_pzd, 50)
 endphoneme
 
 phoneme l'
@@ -2784,7 +2768,7 @@ phoneme l'
   FMT(l/_l) addWav(ustop/ts, 140)
 endphoneme
 
-phoneme lh  //voiceless
+phoneme l̥  //voiceless
   vls alv frc  // liquid
   ipa l̥
   lengthmod 3
@@ -2838,16 +2822,17 @@ phoneme l
   FMT(l/_l)
 endphoneme
 
+
 phoneme L
   liquid lat pal
 
   ipa ʎ
   lengthmod 2
 
-  Vowelout f1=380 f2=1700 -130 220 f3=2900 110 rms=35 len=15
-  Vowelin  f1=320 f2=2000 -90  260 f3=3100 85  rms=30 len=18
+  Vowelout f1=380 f2=1700 -130 220 f3=2900 110 rms=70 len=20
+  Vowelin  f1=320 f2=2000 -90  260 f3=3100 85  rms=70 len=20
 
-  FMT(ipa/lj, 85)
+  FMT(ipa/lj, 100)
 
   // 声母条件：后元时弱融合（如 ʎa）
   IF nextPh(isVowel) THEN
@@ -2886,7 +2871,7 @@ phoneme dz
   IF nextPh(isPause2) THEN
     FMT(voc/z_) addWav(ustop/ts2, 60)
   ENDIF
-  FMT(d/xdz) addWav(ustop/ts2, 140)
+  FMT(d/xdz, 130) addWav(ustop/ts2, 80)
 endphoneme
 
 // phoneme s
@@ -3017,6 +3002,67 @@ phoneme dZ;
   FMT(dzh/dzh) addWav(x/dz_pzd)
 endphoneme
 
+phoneme bh
+  vcd blb stp
+  ipa bʱ
+  lengthmod 2
+  Vowelin  f1=2 f2=1000 -500 -300 f3=-300 80
+  Vowelout f1=2 f2=1000 -500 -300 f3=-300 80 brk
+  FMT(b/b, 100) addWav(ustop/p_asp, 100)
+  // TODO: 全濁送氣 bʱ 真實現（暫 copy b 共振峰 + p 送氣噪音）
+endphoneme
+
+phoneme dh
+  vcd alv stp
+  ipa dʱ
+  lengthmod 2
+  Vowelin f1=1 f2=1700 -300 300 f3=-100 80
+  Vowelout f1=2 f2=1700 -300 300 f3=-100 80 brk
+  FMT(d/d, 100) addWav(ustop/t_, 100)
+  // TODO: 全濁送氣 dʱ 真實現（暫 copy d 共振峰 + t 送氣噪音）
+endphoneme
+
+phoneme gh
+  vcd vel stp
+  ipa ɡʱ
+  lengthmod 2
+  Vowelin f1=2 f2=2300 200 300 f3=-300 80
+  Vowelout f1=2 f2=2300 250 300 f3=-300 80 brk
+  FMT(g/g, 100) addWav(ustop/k_asp, 100)
+  // TODO: 全濁送氣 ɡʱ 真實現（暫 copy g 共振峰 + k 送氣噪音）
+endphoneme
+
+phoneme dzh
+  vcd alv afr sib
+  ipa dzʱ
+  lengthmod 5
+  Vowelin f1=1 f2=1700 -300 300 f3=-100 80 len=50
+  Vowelout f1=2 f2=1700 -300 300 f3=-100 80
+  FMT(d/xdz, 130) addWav(ustop/ts, 90)
+  // TODO: 全濁送氣 dzʱ 真實現（暫 copy dz 濁段 + ts 送氣噪音）
+endphoneme
+
+phoneme dz.h
+  vcd alp sib afr
+  ipa dʐʱ
+  lengthmod 5
+  Vowelin f1=2 f2=2700 400 600 f3=300 80 len=70
+  Vowelout f1=2 f2=2700 400 600 f3=300 80
+  FMT(dzh/dzh, 100) addWav(ustop/ts_rfx, 80)
+  // TODO: 全濁送氣 dʐʱ 真實現（暫 copy dz. 濁段 + 卷舌送氣噪音）
+endphoneme
+
+phoneme dZ;h
+  vcd alp sib afr
+  ipa dʑʱ
+  lengthmod 5
+  Vowelin f1=2 f2=2700 400 600 f3=300 80 len=70
+  Vowelout f1=2 f2=2700 400 600 f3=300 80
+  FMT(dzh/dzh, 100) addWav(ustop/tsh_pzd, 80)
+  // TODO: 全濁送氣 dʑʱ 真實現（暫 copy dZ; 濁段 + 齦腭送氣噪音）
+endphoneme
+
+
 phoneme S;
   vls pla frc sib
   lengthmod 2
@@ -3056,13 +3102,13 @@ phoneme kh
   lengthmod 2
   Vowelin f1=1  f2=1700 0 200  f3=-300 80 f4
   Vowelout f1=1 f2=1700 0 200  f3=-300 80 f4 rms=30
-  WAV(ustop/k_asp, 80)
+  WAV(ustop/k_asp_a, 60)
 endphoneme
 
 // phoneme g
 // endphoneme
 
-phoneme Nh
+phoneme ŋ̊
   vls vel nas
   lengthmod 6
   ipa ŋ̊
@@ -3138,11 +3184,16 @@ phoneme j
 
     FMT(j/_j)
   ELSE
-    // no vowel follows
-    Vowelout len=70
+    IF thisPh(isWordEnd) THEN
+      length 100
+    ELSE
+      length 60
+    ENDIF
+    Vowelin  f1=0 f2=2300 -200 180 f3=2900 80 rms=88 len=25
     FMT(j/j_)
   ENDIF
 endphoneme
+
 
 phoneme h
   vls glt apr
@@ -3242,6 +3293,15 @@ phoneme f
     WAV(ufric/f_)
   ENDIF
   WAV(ufric/f)
+endphoneme
+
+phoneme fL
+  vcd lbd frc
+  ipa f̤
+  lengthmod 5
+  Vowelin  f1=0  f2=1000 -300 -200  f3=-300 100
+  Vowelout  f1=0  f2=1000 -500 -300  f3=-300 60  len=50
+  FMT(voc/v, 40) addWav(ufric/f, 75)
 endphoneme
 
 phoneme fh
@@ -3377,9 +3437,9 @@ phoneme t;
   Vowelin f1=0  f2=2700 400 600  f3=300 80 rate len=70
   Vowelout f1=1  f2=2700 400 600  f3=200 70 len=50 colr=1
   IF nextPh(isPause2) THEN
-    WAV(ustop/t_pzd, 30)
+    WAV(ustop/t_unasp2, 35)
   ENDIF
-  WAV(ustop/t_pzd, 60)
+  WAV(ustop/t_unasp2, 60)
 endphoneme
 
 
@@ -3422,7 +3482,7 @@ phoneme Q
   FMT(voc/Q) addWav(vocw/Q)
 endphoneme
 
-phoneme rh
+phoneme r̥
   liquid rfx vls
   lengthmod 2
   ipa r̥
@@ -3448,14 +3508,25 @@ phoneme r0  // deprecated
   FMT(r3/@tap_rfx)
 endphoneme
 
-phoneme r
-  liquid trl
-  lengthmod 5
+phoneme r    //   retroflex
+  liquid rfx
   ipa r
-  Vowelin  f1=0  f2=1500 -300 300  f3=-200 80 len=30 rms=32 brk
-  Vowelout f1=1  f2=1500 -300 300  f3=-200 80 rms=22 len=30
-  FMT(r3/r_trill_short, 70) addWav(r3/r_trill.wav, 50)
-  // FMT(r3/r_ru2) addWav(r3/r_ru, 40)
+  lengthmod 1.3
+  length 70
+  Vowelout f1=3 f2=1400 -400 300  f3=-400 80 rms=90 len=25 colr=2
+  Vowelin f1=2  f2=1400 -400 300  f3=-400 80 rms=90 len=20
+
+  IF prevPh(isPause) THEN
+    // 声母
+    FMT(ipa/rfx_initial, 110) addWav(r3/r_trill_z.wav, 30)
+    lengthmod 2.0
+  ELSE
+    // 介音
+    FMT(ipa/rfx_medial, 100) addWav(r3/r_trill_z.wav, 30)
+    IF nextPh(j) OR nextPh(w) THEN
+      lengthmod 2.0
+    ENDIF
+  ENDIF
 endphoneme
 
 phoneme r2
@@ -3498,6 +3569,26 @@ procedure vowel_length_a
   ENDIF
 endprocedure
 
+procedure phar_vowel_length_a
+  IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
+	length 180
+  ELIF nextPhW(w) THEN
+    IF next2PhW(p) OR next2PhW(t) OR next2PhW(k) OR next2PhW(?) THEN
+	  length 156
+    ELSE
+	  length 240
+    ENDIF
+  ELIF nextPhW(u) THEN
+	  length 216
+  ELIF nextPhW(n) OR nextPhW(m) OR nextPhW(N) THEN
+	length 216
+  ELIF nextPhW(isVowel) OR prevPhW(isVowel) THEN
+	length 240
+  ELSE
+    length 300
+  ENDIF
+endprocedure
+
 procedure vowel_length_@
   IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
 	length 150
@@ -3513,6 +3604,24 @@ procedure vowel_length_@
 	length 185
   ELSE
     length 230
+  ENDIF
+endprocedure
+
+procedure phar_vowel_length_@
+  IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
+	length 165
+  ELIF nextPhW(w) THEN
+    IF next2PhW(p) OR next2PhW(t) OR next2PhW(k) OR next2PhW(?) THEN
+	  length 143
+    ELSE
+	  length 198
+    ENDIF
+  ELIF nextPhW(n) OR nextPhW(m) OR nextPhW(N) THEN
+	length 198
+  ELIF nextPh(isNotVowel) THEN
+	length 204
+  ELSE
+    length 253
   ENDIF
 endprocedure
 
@@ -3578,6 +3687,26 @@ procedure vowel_length_e
   ENDIF
 endprocedure
 
+procedure phar_vowel_length_e
+  IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
+	length 148
+  ELIF nextPhW(w) THEN
+    IF next2PhW(p) OR next2PhW(t) OR next2PhW(k) OR next2PhW(?) THEN
+	  length 143
+    ELSE
+	  length 198
+    ENDIF
+  ELIF nextPhW(u) THEN
+	length 198
+  ELIF nextPhW(n) OR nextPhW(m) OR nextPhW(N) THEN
+	length 198
+  ELIF nextPhW(isNotVowel) THEN
+	length 198
+  ELSE
+    length 242
+  ENDIF
+endprocedure
+
 procedure vowel_length_e_short
   IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
 	length 90
@@ -3626,6 +3755,30 @@ procedure vowel_length_u
   ENDIF
 endprocedure
 
+procedure phar_vowel_length_u
+  IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
+	length 165
+  ELIF nextPhW(w) THEN
+    IF next2PhW(p) OR next2PhW(t) OR next2PhW(k) OR next2PhW(?) THEN
+	  length 143
+    ELSE
+	  length 220
+    ENDIF
+  ELIF nextPhW(n) OR nextPhW(m) OR nextPhW(N) THEN
+	length 198  // 150
+  ELIF nextPhW(i) THEN
+	length 209  // 170
+  ELIF nextPhW(isVowel) THEN
+	length 88
+  ELIF thisPh(isWordEnd) AND prevPhW(isNotVowel) THEN
+	length 253  // 200
+  ELIF nextPhW(isNotVowel) THEN
+	length 220  // 170
+  ELSE
+    length 253  // 210
+  ENDIF
+endprocedure
+
 procedure vowel_length_i_long
   IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
 	length 240  // 180
@@ -3655,6 +3808,26 @@ procedure vowel_length_i
 	length 230  // 200
   ELSE
     length 200  // 180
+  ENDIF
+endprocedure
+
+procedure phar_vowel_length_i
+  IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
+	length 132
+  ELIF nextPhW(w) THEN
+    IF next2PhW(p) OR next2PhW(t) OR next2PhW(k) OR next2PhW(?) THEN
+	  length 110
+    ELSE
+	  length 99
+    ENDIF
+  ELIF nextPhW(n) OR nextPhW(m) OR nextPhW(N) THEN
+	length 198  // 150
+  ELIF nextPhW(isVowel) OR nextPhW(w) THEN
+	length 99
+  ELIF thisPh(isWordEnd) AND prevPhW(isNotVowel) THEN
+	length 253  // 200
+  ELSE
+    length 220  // 180
   ENDIF
 endprocedure
 
@@ -3893,17 +4066,28 @@ phoneme i"
   vwl starttype #i endtype #i
   ipa ɨ
   CALL vowel_length_i  // 90, , 180
-  IF nextPh(isVowel) THEN
-    Vowelout f1=1 f2=1700 -100 200  f3=-100 80  rms=20 len=50
+  IF nextPh(j) OR nextPh(w) THEN
+    length 110
+  ELIF nextPh(isVowel) THEN
+    length 85
   ENDIF
-  FMT(vowel/i#_4, 80)
+  Vowelin  f1=0 f2=1600 -150 150 f3=2600 80 rms=85 len=20
+  Vowelout f1=1 f2=1600 -150 150 f3=2500 80 rms=85 len=30
+  FMT(vowel/i#_4, 95)
 endphoneme
 
 phoneme y"
-  vwl starttype #i endtype #i
+  vwl starttype #u endtype #u
   ipa ʉ
   CALL vowel_length_i  // 90, , 180
-  FMT(vowel/yy_4) // FIXME: placeholder
+  IF nextPh(j) OR nextPh(w) THEN
+    length 110
+  ELIF nextPh(isVowel) THEN
+    length 85
+  ENDIF
+  Vowelin  f1=0 f2=1300 -250 250 f3=-100 80 rms=88 len=20
+  Vowelout f1=0 f2=950 -250 250 f3=-100 80 rms=88 len=30
+  FMT(vowel/yy_4, 95)
 endphoneme
 
 phoneme ee
@@ -4203,17 +4387,13 @@ phoneme ui
 endphoneme
 
 phoneme j"
-  vwl starttype #i endtype #i
+  liquid starttype #i
   ipa j̈
   unstressed
-  lengthmod 0.8  // 基线短促（*0.8，原 70 → ~56ms），介音快速滑过
-  //length 70
-
-  Vowelout f1=280 f2=2300 -150 120 f3=2800 90 rms=20 len=8
-  Vowelin  f1=220 f2=2600 -80  180 f3=3400 70 rms=28 len=12
-
-  // 介音专属逻辑：默认滑 + 前鼻/卷微调（无韵核分支）
-  FMT(ipa/j_medial, 75)
+  lengthmod 0.8
+  Vowelout f1=0 f2=1600 -150 150 f3=2500 90 rms=85 len=30
+  Vowelin  f1=0 f2=1600 -100 150 f3=2600 80 rms=85 len=20
+  FMT(ipa/j_medial, 100)
 endphoneme
 
 phoneme w
@@ -4233,57 +4413,62 @@ phoneme w
     EndSwitch
 
     VowelEnding(w/xw, -30)
-	IF nextPh(isVowel) AND prevPhW(t[) THEN
-		FMT(vnasal/u_n, 60)  addWav(vietnam/w, 50)
-	ELIF prevPhW(isNasal) THEN
+
+    IF nextPh(isVowel) AND prevPhW(t[) THEN
+      FMT(vnasal/u_n, 60) addWav(vietnam/w, 50)
+    ELIF prevPhW(isNasal) THEN
       FMT(w/w)
     ELSEIF prevPhW(h) THEN
-      // none,  [hw]
+      // none, [hw]
     ELSE
-      //FMT(w/_w) addWav(vietnam/w)
-	  FMT(vietnam/_w)
+      FMT(vietnam/_w)
     ENDIF
   ELIF prevPh(isVowel) THEN
     IF thisPh(isWordEnd) THEN
-	  length 100
+      length 100
     ELSE
       length 60
     ENDIF
-	FMT(vietnam/w_, 150)
+    Vowelin  f1=0 f2=800 -200 150 f3=-100 80 rms=88 len=25
+    FMT(vowel/u, 95)
   ELSE
     // no vowel follows
-	length 80
+    length 80
     Vowelout len=20 rms=20
-	FMT(vietnam/w_, 150)
+    FMT(vietnam/_w)
   ENDIF
 endphoneme
+
 
 phoneme w"
   ipa ẅ
-  // liquid
-  // length 70
-  // starttype #u
-  // FMT(vowel/u#_5)
-
-  vwl  starttype #i  endtype #u
+  // ẅ = ʉ 的介音/近音：liquid 類型（不當元音核，避免歌唱插入預設調/截短）
+  liquid starttype #u
   IF nextPh(isVowel) THEN
-    length 120
+    length 60
   ELSE
     length 200
   ENDIF
-  FMT(vowel/y_2, 60)
+  Vowelin  f1=0 f2=1000 -200 200 f3=-100 80 rms=88 len=20
+  Vowelout f1=0 f2=900 -200 200 f3=-100 80 rms=88 len=25
+  VowelStart(vowel/yy_4)
+  FMT(vowel/yy_4, 80)
 endphoneme
+
 
 phoneme y
   ipa ɥ
-  vwl  starttype #i  endtype #u
+  vwl starttype #i endtype #u
   IF nextPh(isVowel) THEN
-    length 150
+    length 80
   ELSE
-    length 250
+    length 200
   ENDIF
-  FMT(vowel/y_2, 60)
+  Vowelin  f1=0 f2=1900 -250 250 f3=-100 80 rms=88 len=25
+  Vowelout f1=0 f2=1700 -250 250 f3=-100 80 rms=88 len=30
+  FMT(vowel/y#_4, 95)
 endphoneme
+
 
 // phoneme r;  // FIXME: placeholder. deprecated.
 //   vcd alv flp rhotic
@@ -4299,10 +4484,10 @@ endphoneme
 phoneme r.    //   retroflex
   liquid rfx
   ipa ɻ
-  lengthmod 3
-  length 90
-  Vowelout f1=3 f2=1400 -400 300  f3=-400 80 rms=35 len=15 colr=2
-  Vowelin f1=2  f2=1400 -400 300  f3=-400 80
+  lengthmod 1.3
+  length 55
+  Vowelout f1=3 f2=1400 -400 300  f3=-400 80 rms=90 len=25 colr=2
+  Vowelin f1=2  f2=1400 -400 300  f3=-400 80 rms=90 len=20
 
   IF prevPh(isPause) THEN
     // 声母
@@ -4310,12 +4495,13 @@ phoneme r.    //   retroflex
     lengthmod 2.5
   ELSE
     // 介音
-    FMT(ipa/rfx_medial, 90)
+    FMT(ipa/rfx_medial, 100)
     IF nextPh(j) OR nextPh(w) THEN
       lengthmod 2.0
     ENDIF
   ENDIF
 endphoneme
+
 
 phoneme r-   // syllabic, deprecated
   vwl  starttype #@  endtype #@
@@ -4340,111 +4526,142 @@ endphoneme
 
 phoneme pL
   vcd blb stp
-  ChangePhoneme(p)
-endphoneme
-
-phoneme pH
-  vcd blb stp
+  ipa p̤
   lengthmod 2
   Vowelin  f1=0  f2=1000 -50 -100  f3=-200 80 amp=11
   Vowelout f1=0  f2=1000 -500 -350  f3=-300 80 rms=22
-  FMT(b/b, 10) addWav(ustop/p_asp, 200)
+  // 洪武正韻全濁仄聲 p̤：清化過渡（弛聲/氣聲），濁本體 55 + 氣聲 45，偏清
+  FMT(b/b, 40) addWav(ustop/p_asp, 120)
 endphoneme
+
+
+phoneme pH
+  vcd blb stp
+  ipa p̤ʰ
+  lengthmod 2
+  Vowelin  f1=0  f2=1000 -50 -100  f3=-200 80 amp=11
+  Vowelout f1=0  f2=1000 -500 -350  f3=-300 80 rms=22
+  // 洪武正韻全濁平聲 p̤ʰ：清化過渡＋送氣，濁本體 45 + 送氣 95
+  FMT(b/b, 25) addWav(ustop/p_asp, 250)
+endphoneme
+
 
 phoneme tL
   vcd alv stp
-  ChangePhoneme(t)
+  ipa t̤
+  lengthmod 2
+  Vowelin f1=0  f2=1700 -300 300  f3=-100 80
+  Vowelout f1=0  f2=1700 -300 250  f3=-100 80  rms=20
+  FMT(d/d, 45) addWav(ustop/t_, 100)
 endphoneme
+
 
 phoneme tH
   vcd alv stp
+  ipa t̤ʰ
   lengthmod 2
-  Vowelin f1=0  f2=1700 -300 300  f3=-100 80
-  Vowelout f1=0 f2=1700 -300 250  f3=-100 80  rms=20
-  FMT(d/d, 20) addWav(ustop/t_, 200)
+  Vowelin  f1=0  f2=1700 -300 300  f3=-100 80
+  Vowelout f1=0  f2=1700 -300 250  f3=-100 80  rms=20
+  FMT(d/d, 40) addWav(ustop/t_, 160)
 endphoneme
+
 
 phoneme sL
   vcd alv frc sib
-  ChangePhoneme(s)
+  ipa s̤
+  lengthmod 6
+  Vowelout f1=0  f2=1700 -300 300  f3=-100 60  len=50
+  FMT(voc/z, 50) addWav(ufric/s_, 60)
 endphoneme
+
 
 phoneme tsL
   vcd alv afr sib
+  ipa t͡s̤
   lengthmod 2
   Vowelin f1=0  f2=1700 -300 300  f3=-100 80
   Vowelout f1=0 f2=1700 -300 250  f3=-100 80  rms=20
-  FMT(d/xdz) addWav(ustop/ts_unasp, 150)
+  FMT(d/xdz, 50) addWav(ustop/ts_unasp, 50)
 endphoneme
+
 
 phoneme tsH
   vcd alv afr sib
+  ipa t͡s̤ʰ
   lengthmod 2
   Vowelin f1=0  f2=1700 -300 300  f3=-100 80
   Vowelout f1=0 f2=1700 -300 250  f3=-100 80  rms=20
-  FMT(d/xdz) addWav(ustop/ts, 150)
+  FMT(d/xdz, 45) addWav(ustop/ts, 95)
 endphoneme
+
 
 phoneme ts.L
-  vcd pla frc sib
+  vcd pla afr sib
+  ipa t͡ʂ̤
   lengthmod 3
   Vowelin  f1=0  f2=1800 -100 300  f3=-300 80
-  Vowelout f1=0  f2=1800 -100 300  f3=-300 80
-  // WAV(ustop/ts_rfx_unasp)
-  // FIXME: dZ; ?
-  // FMT(dzh/dzh) addWav(ustop/ts_rfx_unasp, 150)
-  FMT(dzh/dzh) addWav(x/dzh)
+  Vowelout  f1=0  f2=1800 -100 300  f3=-300 80
+  FMT(voc/zh, 45) addWav(ustop/ts_rfx_unasp, 120)
 endphoneme
 
+
 phoneme ts.H
-  // vcd pla frc sib
-  vls pla frc sib
+  vcd pla afr sib
+  ipa t͡ʂ̤ʰ
   lengthmod 3
   Vowelin  f1=0  f2=1800 -100 300  f3=-300 80
-  Vowelout f1=0  f2=1800 -100 300  f3=-300 80
-  // FIXME: dZ; ?
-  // FMT(dzh/dzh) addWav(ustop/ts_rfx, 150)
-  WAV(ustop/ts_rfx)
+  Vowelout  f1=0  f2=1800 -100 300  f3=-300 80
+  FMT(d/xdz, 40) addWav(ustop/ts_rfx, 160)
 endphoneme
+
 
 phoneme kL
   vcd vel stp
-  ChangePhoneme(k)
+  ipa k̤
+  lengthmod 2
+  Vowelin f1=1  f2=1700 0 200  f3=-300 80 f4
+  Vowelout f1=1  f2=1700 0 200  f3=-300 80 f4 rms=30
+  FMT(g/g, 55) addWav(ustop/k_asp, 150)
 endphoneme
+
 
 phoneme kH
   vcd vel stp
+  ipa k̤ʰ
   lengthmod 2
   Vowelin f1=1  f2=1700 0 200  f3=-300 80 f4
-  Vowelout f1=1 f2=1700 0 200  f3=-300 80 f4 rms=30
-  FMT(g/g, 10) addWav(ustop/k_asp, 200)
+  Vowelout f1=1  f2=1700 0 200  f3=-300 80 f4 rms=30
+  FMT(g/g, 25) addWav(ustop/k_asp, 250)
 endphoneme
+
 
 phoneme tSL
   vcd pla afr sib
+  ipa t̤ʃ̤
   lengthmod 2
   Vowelin f1=0  f2=2300 200 400  f3=-100 80
-  // WAV(ustop/tsh_unasp)
-  // FIXME: dZ; ?
-  // FMT(dzh/dzh) addWav(ustop/tsh_unasp, 150)
-  FMT(dzh/dzh) addWav(x/dzh)
+  FMT(dzh/dzh, 50) addWav(ustop/tsh_unasp, 50)
 endphoneme
 
+
 phoneme tSH
-  // vcd pla afr sib
-  vls pla frc sib
+  vcd pla afr sib
+  ipa t̤ʃ̤ʰ
   lengthmod 2
-  Vowelin  f1=0  f2=1800 -100 300  f3=-300 80
-  Vowelout f1=0  f2=1800 -100 300  f3=-300 80
-  WAV(ustop/ts_rfx)
-  // FIXME: dZ; ?
-  // FMT(dzh/dzh) addWav(ustop/ts_rfx, 150)
+  Vowelin f1=0  f2=2300 200 400  f3=-100 80
+  Vowelout f1=0  f2=2300 200 400  f3=-100 80
+  FMT(dzh/dzh, 45) addWav(ustop/tsh, 95)
 endphoneme
+
 
 phoneme SL
   vcd pla frc sib
-  ChangePhoneme(S)
+  ipa ʃ̤
+  lengthmod 5
+  Vowelout f1=0 f2=1800 -100 300 f3=-300 80
+  FMT(voc/zh, 50) addWav(ufric/sh, 45)
 endphoneme
+
 
 // used together with music tones, like
 // la55++7104
@@ -4737,3 +4954,458 @@ phoneme g
 endphoneme
 
 
+
+phoneme bL
+  vcd blb stp
+  ipa b̤
+  lengthmod 2
+  Vowelin  f1=0  f2=1000 -50 -100  f3=-200 80 amp=11
+  Vowelout f1=0  f2=1000 -500 -350  f3=-300 80 rms=22
+  FMT(b/b, 90) addWav(ustop/p_asp, 55)
+  // 濁音為主氣聲（b̤）：與偏清清化過渡 p̤(pL) 分開
+endphoneme
+
+phoneme bH
+  vcd blb stp
+  ipa b̤ʰ
+  lengthmod 2
+  Vowelin  f1=0  f2=1000 -50 -100  f3=-200 80 amp=11
+  Vowelout f1=0  f2=1000 -500 -350  f3=-300 80 rms=22
+  FMT(b/b, 65) addWav(ustop/p_asp, 100)
+endphoneme
+
+phoneme dL
+  vcd alv stp
+  ipa d̤
+  lengthmod 2
+  Vowelin f1=0  f2=1700 -300 300  f3=-100 80
+  Vowelout f1=0  f2=1700 -300 250  f3=-100 80  rms=20
+  FMT(d/d, 75) addWav(ustop/t_, 60)
+endphoneme
+
+phoneme dH
+  vcd alv stp
+  ipa d̤ʰ
+  lengthmod 2
+  Vowelin f1=0  f2=1700 -300 300  f3=-100 80
+  Vowelout f1=0  f2=1700 -300 250  f3=-100 80  rms=20
+  FMT(d/d, 65) addWav(ustop/t_, 90)
+endphoneme
+
+phoneme gL
+  vcd vel stp
+  ipa ɡ̤
+  lengthmod 2
+  Vowelin f1=1  f2=1700 0 200  f3=-300 80 f4
+  Vowelout f1=1  f2=1700 0 200  f3=-300 80 f4 rms=30
+  FMT(g/g, 75) addWav(ustop/k_asp, 80)
+endphoneme
+
+phoneme gH
+  vcd vel stp
+  ipa ɡ̤ʰ
+  lengthmod 2
+  Vowelin f1=1  f2=1700 0 200  f3=-300 80 f4
+  Vowelout f1=1  f2=1700 0 200  f3=-300 80 f4 rms=30
+  FMT(g/g, 65) addWav(ustop/k_asp, 120)
+endphoneme
+
+phoneme dzL
+  vcd alv afr sib
+  ipa d͡z̤
+  lengthmod 2
+  Vowelin f1=0  f2=1700 -300 300  f3=-100 80
+  Vowelout f1=0 f2=1700 -300 250  f3=-100 80  rms=20
+  FMT(d/xdz, 75) addWav(ustop/ts_unasp, 55)
+endphoneme
+
+phoneme dzH
+  vcd alv afr sib
+  ipa d͡z̤ʰ
+  lengthmod 2
+  Vowelin f1=0  f2=1700 -300 300  f3=-100 80
+  Vowelout f1=0 f2=1700 -300 250  f3=-100 80  rms=20
+  FMT(d/xdz, 50) addWav(ipa/dz_mix, 10)
+endphoneme
+
+phoneme dz.L
+  vcd pla afr sib
+  ipa d͡ʐ̤
+  lengthmod 3
+  Vowelin  f1=0  f2=1800 -100 300  f3=-300 80
+  Vowelout  f1=0  f2=1800 -100 300  f3=-300 80
+  FMT(voc/zh, 70) addWav(ustop/ts_rfx_unasp, 70)
+endphoneme
+
+phoneme dz.H
+  vcd pla afr sib
+  ipa d͡ʐ̤ʰ
+  lengthmod 3
+  Vowelin  f1=0  f2=1800 -100 300  f3=-300 80
+  Vowelout  f1=0  f2=1800 -100 300  f3=-300 80
+  FMT(d/xdz, 60) addWav(ustop/ts_rfx, 90)
+endphoneme
+
+phoneme dZL
+  vcd pla afr sib
+  ipa d͡ʒ̤
+  lengthmod 2
+  Vowelin f1=0  f2=2300 200 400  f3=-100 80
+  FMT(dzh/dzh, 75) addWav(ustop/tsh_unasp, 60)
+endphoneme
+
+phoneme dZH
+  vcd pla afr sib
+  ipa d͡ʒ̤ʰ
+  lengthmod 2
+  Vowelin f1=0  f2=2300 200 400  f3=-100 80
+  FMT(dzh/dzh, 65) addWav(ustop/tsh, 90)
+endphoneme
+
+phoneme vL
+  vcd lbd frc
+  ipa v̤
+  lengthmod 5
+  Vowelin  f1=0  f2=1000 -300 -200  f3=-300 100
+  Vowelout  f1=0  f2=1000 -500 -300  f3=-300 60  len=50
+  FMT(voc/v, 75) addWav(ufric/f, 50)
+endphoneme
+
+phoneme zL
+  vcd alv frc sib
+  ipa z̤
+  lengthmod 6
+  Vowelout f1=0  f2=1700 -300 300  f3=-100 60  len=50
+  FMT(voc/z, 75) addWav(ufric/s_, 50)
+endphoneme
+
+phoneme ZL
+  vcd pla frc sib
+  ipa ʒ̤
+  lengthmod 5
+  Vowelout f1=0 f2=1800 -100 300 f3=-300 80
+  FMT(voc/zh, 70) addWav(ufric/sh, 45)
+endphoneme
+
+phoneme z.L
+  vcd pla frc sib
+  ipa ʐ̤
+  lengthmod 5
+  Vowelin  f1=0  f2=1800 -100 300  f3=-300 80
+  Vowelout f1=0 f2=1800 -100 300  f3=-300 80
+  FMT(voc/zh, 70) addWav(ufric/sh_rfx, 55)
+endphoneme
+
+phoneme dZ;L
+  vcd alp sib afr
+  ipa d͡ʑ̤
+  lengthmod 2
+  Vowelin f1=2  f2=2700 400 600  f3=300 80 rate len=70
+  Vowelout f1=2  f2=2700 400 600  f3=300 80
+  FMT(dzh/dzh, 75) addWav(ustop/tsh_pzd_unasp, 55)
+endphoneme
+
+phoneme dZ;H
+  vcd alp sib afr
+  ipa d͡ʑ̤ʰ
+  lengthmod 2
+  Vowelin f1=2  f2=2700 400 600  f3=300 80 rate len=70
+  Vowelout f1=2  f2=2700 400 600  f3=300 80
+  FMT(dzh/dzh, 65) addWav(ustop/tsh_pzd, 85)
+endphoneme
+
+phoneme Z;L
+  vcd alp sib frc
+  ipa ʑ̤
+  lengthmod 6
+  Vowelin  f1=2  f2=2700 400 600  f3=300 80 rate len=70
+  Vowelout f1=2  f2=2300 250 300  f3=-300 80 brk
+  FMT(voc/z_pzd, 75) addWav(ufric/sh_pzd, 40)
+endphoneme
+
+phoneme QL
+  vcd vel frc
+  ipa ɣ̤
+  lengthmod 6
+  Vowelin f1=2  f2=2300 200 400  f3=-100 80
+  Vowelout f1=2  f2=2300 250 300  f3=-300 80 brk
+  FMT(voc/Q, 75) addWav(ufric/x_hr, 35)
+endphoneme
+
+phoneme d.h
+  vcd rfx stp
+  ipa ɖʱ
+  lengthmod 2
+  Vowelin f1=2  f2=1700 -300 300 f3=-100 80 amp=16
+  Vowelout f1=2 f2=1700 -300 300 f3=-100 80
+  FMT(d/d, 65) addWav(ustop/t_, 80)
+endphoneme
+
+phoneme dZh
+  vcd pla afr sib
+  ipa dʒʱ
+  lengthmod 5
+  Vowelin f1=2 f2=2300 200 400 f3=-100 80 rate len=50
+  Vowelout f1=2 f2=2300 200 400 f3=-100 80
+  FMT(dzh/dzh, 70) addWav(ustop/tsh, 70)
+endphoneme
+
+phoneme t;h
+  vls pal stp pzd
+  ipa cʰ
+  lengthmod 2
+  Vowelin f1=0  f2=2700 400 600  f3=300 80 rate len=70
+  Vowelout f1=1  f2=2700 400 600  f3=200 70 len=50 colr=1
+  WAV(ustop/t_pzd, 90)
+  // TODO: ȶʰ (cʰ) 真實現；暫 copy t; 硬腭塞音 + 較強送氣
+endphoneme
+
+phoneme d;
+  vcd pal stp pzd
+  ipa ɟ
+  lengthmod 5
+  Vowelin f1=1  f2=2700 400 600  f3=200 80 rate len=50
+  Vowelout f1=2  f2=2700 400 600  f3=200 80
+  FMT(d/d, 100) addWav(x/d, 60)
+  // TODO: ȡ (ɟ) 真實現；暫 copy d 濁段 + 硬腭過渡
+endphoneme
+
+phoneme d;h
+  vcd pal stp pzd
+  ipa ɟʱ
+  lengthmod 2
+  Vowelin f1=1  f2=2700 400 600  f3=200 80 rate len=50
+  Vowelout f1=2  f2=2700 400 600  f3=200 80
+  FMT(d/d, 65) addWav(ustop/t_, 80)
+  // TODO: ȡʰ (ɟʱ) 真實現；暫 copy d 濁段 + 送氣
+endphoneme
+
+
+
+phoneme aˤ
+  vwl starttype #a endtype #a
+  ipa aˤ
+  CALL phar_vowel_length_a
+  FMT(ipa/ph_a)
+endphoneme
+
+phoneme iˤ
+  vwl starttype #i endtype #i
+  ipa iˤ
+  CALL phar_vowel_length_i
+  FMT(ipa/ph_i)
+endphoneme
+
+phoneme uˤ
+  vwl starttype #u endtype #u
+  ipa uˤ
+  CALL phar_vowel_length_u
+  FMT(ipa/ph_u)
+endphoneme
+
+phoneme eˤ
+  vwl starttype #e endtype #e
+  ipa eˤ
+  CALL phar_vowel_length_e
+  FMT(ipa/ph_e)
+endphoneme
+
+phoneme oˤ
+  vwl starttype #o endtype #o
+  ipa oˤ
+  CALL phar_vowel_length_e
+  FMT(ipa/ph_o)
+endphoneme
+
+phoneme @ˤ
+  vwl starttype #@ endtype #@
+  ipa əˤ
+  CALL phar_vowel_length_@
+  FMT(ipa/ph_at)
+endphoneme
+
+phoneme Aˤ
+  vwl starttype #a endtype #a
+  ipa ɑˤ
+  CALL phar_vowel_length_a
+  IF nextPh(N) THEN
+    FMT(ipa/ph_aan)
+  ENDIF
+  FMT(ipa/ph_alpha)
+endphoneme
+
+phoneme iu
+  vwl starttype #i endtype #u
+  ipa iu
+  length 230
+  FMT(vdiph2/iu)
+endphoneme
+
+phoneme iw
+  vwl starttype #i endtype #u
+  ipa iw
+  length 230
+  FMT(vdiph2/iu)
+endphoneme
+
+phoneme V"
+  vwl starttype #@ endtype #@
+  ipa ɜ
+  CALL vowel_length_@
+  FMT(ipa/ph_3)
+endphoneme
+
+phoneme O~
+  vwl starttype #o endtype #o
+  ipa ɔ~
+  CALL vowel_length_o
+  FMT(ipa/ph_O_n)
+endphoneme
+
+phoneme @~
+  vwl starttype #@ endtype #@
+  ipa ə~
+  CALL vowel_length_@
+  FMT(ipa/ph_at_n)
+endphoneme
+
+
+phoneme ɱ
+  vcd lbd nas
+  ipa ɱ
+  Vowelout f1=2  f2=1000 -500 -350  f3=-200 80 brk
+  lengthmod 4
+
+  IF KlattSynth THEN
+    Vowelin  f1=0  f2=1000 -50 -200  f3=-200 80
+    IF nextPh(isPause2) THEN
+      FMT(klatt/m_)
+    ENDIF
+    FMT(klatt/m)
+  ENDIF
+
+  NextVowelStarts
+    VowelStart(m/m@)
+    VowelStart(m/ma)
+    VowelStart(m/me)
+    VowelStart(m/mi)
+    VowelStart(m/mo)
+    VowelStart(m/mu)
+  EndSwitch
+
+  IF prevPh(isNotVowel) AND nextPhW(isLiquid) THEN
+    FMT(m/mj)
+  ELIF prevPh(isPause) THEN
+    FMT(m/_m)
+  ELIF nextPh(isNotVowel) THEN
+    FMT(m/m_)
+  ENDIF
+endphoneme
+
+phoneme ɰ
+  liquid starttype #@
+  unstressed
+  length 50
+  Vowelin f1=0 f2=1200 -200 200 f3=-100 80 rms=90 len=20
+  Vowelout f1=0 f2=1200 -200 200 f3=-100 80 rms=90 len=20
+  VowelStart(vowel/uu#_2)
+  FMT(vowel/uu#_2, 120)
+endphoneme
+
+phoneme W"
+  vwl starttype #@ endtype #@
+  ipa ɞ
+  CALL vowel_length_@
+  FMT(ipa/ph_oe_c)
+endphoneme
+
+phoneme ɹ    //   retroflex
+  liquid rfx
+  ipa ɹ
+  lengthmod 1.3
+  length 55
+  Vowelout f1=3 f2=1400 -400 300  f3=-400 80 rms=90 len=25 colr=2
+  Vowelin f1=2  f2=1400 -400 300  f3=-400 80 rms=90 len=20
+
+  IF prevPh(isPause) THEN
+    // 声母
+    FMT(ipa/rfx_initial, 110) addWav(vocw/zh_rfx, 50)
+    lengthmod 2.5
+  ELSE
+    // 介音
+    FMT(ipa/rfx_medial, 100)
+    IF nextPh(j) OR nextPh(w) THEN
+      lengthmod 2.0
+    ENDIF
+  ENDIF
+endphoneme
+
+
+phoneme Q"
+  liquid starttype #@
+  unstressed
+  length 50
+  Vowelin f1=0 f2=1200 -200 200 f3=-100 80 rms=90 len=20
+  Vowelout f1=0 f2=1200 -200 200 f3=-100 80 rms=90 len=20
+  VowelStart(vowel/uu#_2)
+  FMT(vowel/uu#_2, 120)
+endphoneme
+
+phoneme ʍ
+  vls lbv frc
+  ipa ʍ
+  lengthmod 3
+  Vowelin  f1=0 f2=1000 -200 150 f3=-100 80 rms=88 len=25
+  Vowelout f1=0 f2=900 -200 150 f3=-100 80 rms=88 len=20
+  WAV(ipa/wh_w, 10)
+endphoneme
+
+phoneme j̊
+  vls pal frc
+  ipa j̊
+  lengthmod 3
+  Vowelin  f1=0 f2=2300 200 300 f3=2900 80 rms=88 len=25
+  Vowelout f1=0 f2=2200 200 300 f3=2900 80 rms=88 len=20
+  WAV(ipa/jh_noise, 10)
+endphoneme
+
+phoneme ɔ̞
+  vwl starttype #o endtype #o
+  ipa ɔ̞
+  CALL vowel_length_o
+  FMT(ipa/ph_o_lower)
+endphoneme
+
+phoneme ʡ
+  vls phr stp
+  ipa ʡ
+  lengthmod 3
+  Vowelin glstop
+  Vowelout glstop
+  WAV(ustop/q, 8)
+endphoneme
+
+phoneme ɸ
+  vls blb frc
+  ipa ɸ
+  lengthmod 3
+  Vowelout f1=0  f2=1000 -500 -350  f3=-200 80
+
+  IF nextPh(isPause) THEN
+    WAV(ufric/f_)
+  ENDIF
+  WAV(ufric/f)
+endphoneme
+
+phoneme β
+  vcd blb frc
+  ipa β
+  lengthmod 6
+  voicingswitch f
+  Vowelin  f1=0  f2=1000 -300 -200  f3=-300 100
+  Vowelout f1=0  f2=1000 -500 -300  f3=-300 60  len=50
+  IF nextPh(isPause2) THEN
+    FMT(voc/v#_)
+  ENDIF
+  FMT(voc/v#)
+endphoneme
