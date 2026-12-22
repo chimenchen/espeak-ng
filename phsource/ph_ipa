@@ -3173,7 +3173,7 @@ phoneme j
     length 50
     Vowelin  f1=0 f2=2300 -200 180 f3=2900 80 rms=88 len=20
     Vowelout f1=0 f2=2200 -200 180 f3=2900 80 rms=88 len=25
-    FMT(vowel/i, 95)
+    FMT(vowel/i, 140)
   ELSE
     IF thisPh(isWordEnd) THEN
       length 100
