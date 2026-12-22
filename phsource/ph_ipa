@@ -3167,13 +3167,22 @@ endphoneme
 phoneme j
   liquid pal
   lengthmod 1
+
   IF nextPhW(i) THEN
     WAV(NULL)
   ELIF nextPh(isVowel) THEN
-    length 50
-    Vowelin  f1=0 f2=2300 -200 180 f3=2900 80 rms=88 len=20
-    Vowelout f1=0 f2=2200 -200 180 f3=2900 80 rms=88 len=25
-    FMT(vowel/i, 140)
+    NextVowelStarts
+      VowelStart(j/j@)
+      VowelStart(j/ja)
+      VowelStart(j/je)
+      VowelStart(j/ji)
+      VowelStart(j/jo)
+      VowelStart(j/ju)
+    EndSwitch
+
+    VowelEnding(j/xj, -30)
+
+    FMT(j/_j)
   ELSE
     IF thisPh(isWordEnd) THEN
       length 100
@@ -4388,13 +4397,32 @@ phoneme j"
 endphoneme
 
 phoneme w
-  liquid starttype #u
+  liquid
+  starttype #u
   unstressed
+
   IF nextPh(isVowel) THEN
     length 40
-    Vowelin  f1=0 f2=800 -200 150 f3=-100 80 rms=88 len=25
-    Vowelout f1=0 f2=900 -200 150 f3=-100 80 rms=88 len=20
-    FMT(vietnam/_w)
+    NextVowelStarts
+      VowelStart(w/w@)
+      VowelStart(w/wa)
+      VowelStart(w/we)
+      VowelStart(w/wi)
+      VowelStart(w/wo)
+      VowelStart(w/wu)
+    EndSwitch
+
+    VowelEnding(w/xw, -30)
+
+    IF nextPh(isVowel) AND prevPhW(t[) THEN
+      FMT(vnasal/u_n, 60) addWav(vietnam/w, 50)
+    ELIF prevPhW(isNasal) THEN
+      FMT(w/w)
+    ELSEIF prevPhW(h) THEN
+      // none, [hw]
+    ELSE
+      FMT(vietnam/_w)
+    ENDIF
   ELIF prevPh(isVowel) THEN
     IF thisPh(isWordEnd) THEN
       length 100
@@ -4404,6 +4432,7 @@ phoneme w
     Vowelin  f1=0 f2=800 -200 150 f3=-100 80 rms=88 len=25
     FMT(vowel/u, 95)
   ELSE
+    // no vowel follows
     length 80
     Vowelout len=20 rms=20
     FMT(vietnam/_w)
