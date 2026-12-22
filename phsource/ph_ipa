@@ -4996,7 +4996,7 @@ phoneme dzH
   lengthmod 2
   Vowelin f1=0  f2=1700 -300 300  f3=-100 80
   Vowelout f1=0 f2=1700 -300 250  f3=-100 80  rms=20
-  FMT(d/xdz, 50) addWav(ipa/dz_mix, 20)
+  FMT(d/xdz, 50) addWav(ipa/dz_mix, 10)
 endphoneme
 
 phoneme dz.L
