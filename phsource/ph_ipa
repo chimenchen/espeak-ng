@@ -3102,7 +3102,7 @@ phoneme kh
   lengthmod 2
   Vowelin f1=1  f2=1700 0 200  f3=-300 80 f4
   Vowelout f1=1 f2=1700 0 200  f3=-300 80 f4 rms=30
-  WAV(ustop/k_asp, 80)
+  WAV(ustop/k_asp_a, 60)
 endphoneme
 
 // phoneme g
