@@ -3553,21 +3553,21 @@ endprocedure
 
 procedure phar_vowel_length_a
   IF nextPhW(p) OR nextPhW(t) OR nextPhW(k) OR nextPhW(?) THEN
-	length 165
+	length 180
   ELIF nextPhW(w) THEN
     IF next2PhW(p) OR next2PhW(t) OR next2PhW(k) OR next2PhW(?) THEN
-	  length 143
+	  length 156
     ELSE
-	  length 220
+	  length 240
     ENDIF
   ELIF nextPhW(u) THEN
-	  length 198
+	  length 216
   ELIF nextPhW(n) OR nextPhW(m) OR nextPhW(N) THEN
-	length 198
+	length 216
   ELIF nextPhW(isVowel) OR prevPhW(isVowel) THEN
-	length 220
+	length 240
   ELSE
-    length 275
+    length 300
   ENDIF
 endprocedure
 
@@ -5237,4 +5237,37 @@ phoneme @~
   ipa ə~
   CALL vowel_length_@
   FMT(ipa/ph_at_n)
+endphoneme
+
+
+phoneme ɱ
+  vcd lbd nas
+  ipa ɱ
+  Vowelout f1=2  f2=1000 -500 -350  f3=-200 80 brk
+  lengthmod 4
+
+  IF KlattSynth THEN
+    Vowelin  f1=0  f2=1000 -50 -200  f3=-200 80
+    IF nextPh(isPause2) THEN
+      FMT(klatt/m_)
+    ENDIF
+    FMT(klatt/m)
+  ENDIF
+
+  NextVowelStarts
+    VowelStart(m/m@)
+    VowelStart(m/ma)
+    VowelStart(m/me)
+    VowelStart(m/mi)
+    VowelStart(m/mo)
+    VowelStart(m/mu)
+  EndSwitch
+
+  IF prevPh(isNotVowel) AND nextPhW(isLiquid) THEN
+    FMT(m/mj)
+  ELIF prevPh(isPause) THEN
+    FMT(m/_m)
+  ELIF nextPh(isNotVowel) THEN
+    FMT(m/m_)
+  ENDIF
 endphoneme
