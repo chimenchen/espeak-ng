@@ -5336,7 +5336,7 @@ phoneme ʍ
   lengthmod 3
   Vowelin  f1=0 f2=1000 -200 150 f3=-100 80 rms=88 len=25
   Vowelout f1=0 f2=900 -200 150 f3=-100 80 rms=88 len=20
-  WAV(ipa/wh_w, 18)
+  WAV(ipa/wh_w, 10)
 endphoneme
 
 phoneme j̊
@@ -5345,5 +5345,5 @@ phoneme j̊
   lengthmod 3
   Vowelin  f1=0 f2=2300 200 300 f3=2900 80 rms=88 len=25
   Vowelout f1=0 f2=2200 200 300 f3=2900 80 rms=88 len=20
-  WAV(ipa/jh_noise, 18)
+  WAV(ipa/jh_noise, 10)
 endphoneme
