@@ -20,7 +20,6 @@ s=open(p,encoding='utf-8',errors='replace').read()
 old='var REMOTE_PACKAGE_BASE="espeakng.worker.data";'
 new='var REMOTE_PACKAGE_BASE="espeakng.worker.data"+(typeof location!=="undefined"?location.search:"");'
 if old in s:
-    open(p,'w',encoding='utf-8',errors='replace',newline='
-').write(s.replace(old,new,1))
+    open(p,'w',encoding='utf-8',errors='replace',newline='\n').write(s.replace(old,new,1))
 PYEOF
 ls -l emscripten/js/espeakng.js emscripten/js/espeakng.worker.js emscripten/js/espeakng.worker.data
