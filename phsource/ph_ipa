@@ -5273,12 +5273,12 @@ phoneme ɱ
 endphoneme
 
 phoneme ɰ
-  vcd vel frc
-  ipa ɰ
-  lengthmod 4
-  Vowelin f1=2  f2=2300 200 400  f3=-100 80
-  Vowelout f1=2  f2=2300 250 300  f3=-300 80
-  FMT(voc/Q, 90)
+  vwl starttype #@ endtype #@
+  unstressed
+  length 50
+  Vowelin f1=0 f2=1200 -200 200 f3=-100 80 rms=90 len=20
+  Vowelout f1=0 f2=1200 -200 200 f3=-100 80 rms=90 len=20
+  FMT(vowel/uu#_2, 150)
 endphoneme
 
 phoneme W"
