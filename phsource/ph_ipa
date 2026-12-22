@@ -4457,8 +4457,8 @@ endphoneme
 
 
 phoneme y
-  ipa ɥ
-  vwl starttype #i endtype #u
+  ipa y
+  vwl  starttype #i  endtype #u
   IF nextPh(isVowel) THEN
     length 80
   ELSE
@@ -4466,7 +4466,7 @@ phoneme y
   ENDIF
   Vowelin  f1=0 f2=1900 -250 250 f3=-100 80 rms=88 len=25
   Vowelout f1=0 f2=1700 -250 250 f3=-100 80 rms=88 len=30
-  FMT(vowel/y#_4, 95)
+  FMT(vowel/y_2, 95)
 endphoneme
 
 
