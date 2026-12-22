@@ -4458,7 +4458,7 @@ endphoneme
 
 phoneme y
   ipa ɥ
-  liquid starttype #i
+  vwl starttype #i endtype #u
   IF nextPh(isVowel) THEN
     length 80
   ELSE
