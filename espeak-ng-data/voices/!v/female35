@@ -14,7 +14,7 @@ formant 5 106  95 100
 # 最小化抖动，保持优雅
 flutter 1
 roughness 0
-voicing 108
+voicing 92
 
 # 略慢的语速
 # speed 155
