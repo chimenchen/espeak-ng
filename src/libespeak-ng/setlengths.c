@@ -527,6 +527,10 @@ void CalcLengths(Translator *tr)
 			if (prev->type == phSTOP)
 				p->prepause = 60;
 
+			if ((tr->translator_name == L3('i', 'p', 'a')) && p->newword &&
+				(prev->type == phPAUSE) && (prev->ph->code == phonPAUSE_VSHORT) && (p->prepause > 30))
+				p->prepause = 30;
+
 			if ((tr->langopts.word_gap & 0x10) && (p->newword))
 				p->prepause = 60;
 
@@ -539,7 +543,11 @@ void CalcLengths(Translator *tr)
 		case phVFRICATIVE:
 		case phFRICATIVE:
 			if (p->newword) {
-				if ((prev->type == phVOWEL) && (p->ph->phflags & phNOPAUSE)) {
+				bool at_ipa_word_boundary = (tr->translator_name == L3('i', 'p', 'a')) &&
+					(prev->type == phPAUSE) && (prev->ph->code == phonPAUSE_VSHORT);
+				if (at_ipa_word_boundary) {
+					// already at ipa word-boundary micro-pause; no extra 15ms gap before fricative
+				} else if ((prev->type == phVOWEL) && (p->ph->phflags & phNOPAUSE)) {
 				} else
 					p->prepause = 15;
 			}
