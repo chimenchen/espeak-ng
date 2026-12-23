@@ -486,7 +486,7 @@ void CalcLengths(Translator *tr)
 				p->type = phPAUSE;
 			}
 			strcpy(tone_str, WordToString(phoneme_tab[p->tone_ph]->mnemonic));
-			if (tone_str[0] >= '6' && tone_str[1] <= '9') {
+			if (tone_str[0] >= '6' && tone_str[0] <= '9') {
 				is_singing = true;
 			}
 			if (is_singing && p->type == phPAUSE && ix >= n_phoneme_list - 2) {
@@ -880,7 +880,7 @@ void CalcLengths(Translator *tr)
 			while (kk >= 1) {
 				temp_p = &phoneme_list[kk];
 				strcpy(tone_str, WordToString(phoneme_tab[temp_p->tone_ph]->mnemonic));
-				if (tone_str[0] >= '6' && tone_str[1] <= '9') {
+				if (tone_str[0] >= '6' && tone_str[0] <= '9') {
 					is_singing = true;
 #if 0
 					// * 5 比较适合慢节奏的古曲
