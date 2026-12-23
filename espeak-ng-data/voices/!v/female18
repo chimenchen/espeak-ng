@@ -1,0 +1,23 @@
+name female18
+language variant
+gender female 18
+pitch 215 310
+
+formant 0 128 88 95
+formant 1 135 132 95
+formant 2 130 122 90
+formant 3 125 108 105
+formant 4 122 95 115
+formant 5 118 82 120
+formant 6 115 60 115
+formant 7 112 42 115
+formant 8 108 28 105
+
+flutter 1
+roughness 0
+voicing 76
+
+breath 7 5 3 2 1 0 0 0
+breathw 140 170 200 280 380 480 520 560
+
+tone 750 172  1500 160  2300 125  3100 85
