@@ -3217,11 +3217,13 @@ phoneme h
 endphoneme
 
 phoneme h.
-  vcd glt apr
+  vls glt apr
   lengthmod 6
   ipa ɦ
 
-  FMT(ipa/h_voiced, 30) addWav(ufric/xx, 40)
+  // 使用既有的濁 h 取樣；FMT + addWav 在特殊聲調／長音節連續元音下會產生白噪聲
+  WAV(ipa/h_voiced, 60)
+  // FMT(ipa/h_voiced, 30) addWav(ufric/xx, 40)
   // FMT(voc/Q_ulv, 20) addWav(u/h_, 50)
 endphoneme
 
